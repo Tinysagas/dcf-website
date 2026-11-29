@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify evidence — Me, Myself and I</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#FAF3E8;color:#2D2D2D;line-height:1.6;padding:24px}
+.container{max-width:680px;margin:0 auto}
+h1{font-size:24px;font-weight:600;color:#1A1A2E;margin-bottom:4px}
+.subtitle{color:#6B6B6B;font-size:14px;margin-bottom:24px}
+.card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 3px rgba(0,0,0,0.08);margin-bottom:16px}
+label{display:block;font-size:13px;color:#6B6B6B;margin-bottom:4px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid #E0E0E0;border-radius:8px;font-size:14px;font-family:monospace;margin-bottom:16px}
+textarea{height:160px;resize:vertical}
+button{background:#2A9D8F;color:#fff;border:none;border-radius:8px;padding:12px 24px;font-size:14px;font-weight:600;cursor:pointer;width:100%}
+button:hover{background:#238B7E}
+.result{margin-top:16px;padding:16px;border-radius:8px;display:none}
+.result.pass{display:block;background:#D8EFE7;border:1px solid #2A9D8F}
+.result.fail{display:block;background:#FDEAEA;border:1px solid #E76F51}
+.result h3{font-size:16px;margin-bottom:6px}
+.disclaimer{font-size:11px;color:#777;text-align:center;margin-top:24px}
+.chain-entry{font-size:12px;font-family:monospace;padding:6px 0;border-bottom:1px solid #ececec}
+.chain-entry.bad{color:#B42318;font-weight:600}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Verify evidence</h1>
+<p class="subtitle">Me, Myself and I — open, independent SHA-256 hash chain verification</p>
+
+<div class="card">
+<label>Verification code (optional — from your case brief or submission pack)</label>
+<input type="text" id="code" placeholder="e.g. MMI-5ED7127A9B01">
+
+<label>Hash chain JSON (paste an exported chain object or verification/chains.json)</label>
+<textarea id="chain" placeholder='{"incidentCreationHash":"...","entries":[{"evidenceId":"...","contentHash":"...","previousHash":"...","timestamp":"...","location":"","chainHash":"..."}]}'></textarea>
+
+<button onclick="verify()">Verify integrity</button>
+
+<div id="result" class="result">
+<h3 id="resultTitle"></h3>
+<p id="resultText"></p>
+<div id="chainDetail"></div>
+</div>
+</div>
+
+<p class="disclaimer">
+This verification runs 100% locally in your browser using Web Crypto SHA-256. No data leaves your computer.<br>
+Formula: SHA-256(contentHash + previousHash + timestamp + location).
+</p>
+</div>
+
+<script>
+//MMI_VERIFIER_START
+async function sha256Hex(message) {
+  const bytes = new TextEncoder().encode(message);
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+/**
+ * Verify a single HashChain object matching Dart's HashService.computeChainLink:
+ *   chainHash = SHA-256(contentHash + previousHash + timestamp + location)
+ *
+ * Accepts:
+ *  - { incidentCreationHash, head?, entries: [...] }
+ *  - or a raw array of HashChainEntry objects (where entry[0].previousHash is genesis)
+ */
+async function verifyHashChain(input) {
+  let genesis = null;
+  let entries = null;
+  let declaredHead = null;
+
+  if (Array.isArray(input)) {
+    entries = input;
+    genesis = entries.length > 0 ? (entries[0].previousHash || '') : '';
+  } else if (input && typeof input === 'object' && Array.isArray(input.entries)) {
+    entries = input.entries;
+    genesis = typeof input.incidentCreationHash === 'string'
+      ? input.incidentCreationHash
+      : '';
+    declaredHead = typeof input.head === 'string' ? input.head : null;
+  } else {
+    return {
+      intact: false,
+      error: 'Input must be a HashChain JSON object with "entries" or an array of entries.',
+      broken: [],
+      details: [],
+    };
+  }
+
+  if (entries.length === 0) {
+    return {
+      intact: false,
+      error: 'Hash chain contains no entries.',
+      broken: [],
+      details: [],
+    };
+  }
+
+  const broken = [];
+  const details = [];
+
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    if (!entry || typeof entry !== 'object') {
+      broken.push({ index: i, reason: 'Malformed entry object' });
+      details.push({ index: i, evidenceId: '(invalid)', ok: false, reason: 'Malformed entry' });
+      continue;
+    }
+
+    const contentHash = String(entry.contentHash ?? '');
+    const previousHash = String(entry.previousHash ?? '');
+    const timestamp = String(entry.timestamp ?? '');
+    const location = String(entry.location ?? '');
+    const chainHash = String(entry.chainHash ?? '');
+    const evidenceId = String(entry.evidenceId ?? `entry-${i}`);
+
+    const expectedPrevious = i === 0 ? genesis : String(entries[i - 1].chainHash ?? '');
+    let ok = true;
+    let reason = null;
+
+    if (!chainHash) {
+      ok = false;
+      reason = 'Missing chainHash';
+    } else if (previousHash !== expectedPrevious) {
+      ok = false;
+      reason = 'previousHash does not match preceding link';
+    } else {
+      const recomputed = await sha256Hex(contentHash + previousHash + timestamp + location);
+      if (recomputed.toLowerCase() !== chainHash.toLowerCase()) {
+        ok = false;
+        reason = 'Recomputed SHA-256 does not match chainHash (entry tampered)';
+      }
+    }
+
+    if (!ok) {
+      broken.push({ index: i, evidenceId, reason });
+    }
+    details.push({
+      index: i,
+      evidenceId,
+      chainHash,
+      timestamp,
+      ok,
+      reason,
+    });
+  }
+
+  const actualHead = String(entries[entries.length - 1].chainHash ?? '');
+  if (declaredHead && declaredHead.toLowerCase() !== actualHead.toLowerCase()) {
+    broken.push({
+      index: entries.length - 1,
+      evidenceId: 'head',
+      reason: 'Declared chain head does not match last entry chainHash',
+    });
+  }
+
+  return {
+    intact: broken.length === 0,
+    entryCount: entries.length,
+    head: actualHead,
+    broken,
+    details,
+  };
+}
+//MMI_VERIFIER_END
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function verify() {
+  const code = document.getElementById('code').value.trim();
+  const chainText = document.getElementById('chain').value.trim();
+  const result = document.getElementById('result');
+  const title = document.getElementById('resultTitle');
+  const text = document.getElementById('resultText');
+  const detail = document.getElementById('chainDetail');
+
+  if (!chainText) {
+    result.className = 'result fail';
+    title.textContent = 'Missing hash chain';
+    text.textContent = 'Paste the hash chain JSON from your evidence export.';
+    detail.innerHTML = '';
+    return;
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(chainText);
+  } catch (e) {
+    result.className = 'result fail';
+    title.textContent = 'Invalid JSON';
+    text.textContent = 'The pasted text is not valid JSON.';
+    detail.innerHTML = '';
+    return;
+  }
+
+  // Support multi-incident verification/chains.json arrays as well as a single chain
+  const chains = (Array.isArray(parsed) && parsed.length > 0 && Array.isArray(parsed[0].entries))
+    ? parsed
+    : [parsed];
+
+  const reports = [];
+  for (const c of chains) {
+    reports.push({
+      incidentId: c.incidentId || 'incident',
+      report: await verifyHashChain(c),
+    });
+  }
+
+  const allIntact = reports.every(r => r.report.intact);
+  const totalEntries = reports.reduce((s, r) => s + (r.report.entryCount || 0), 0);
+
+  // If user supplied a verification code (MMI-XXXXXXXXXXXX), verify root digest matches
+  let codeNote = '';
+  let codeMismatch = false;
+  if (code) {
+    const heads = reports.map(r => r.report.head || '').filter(Boolean);
+    const rootHash = await sha256Hex(heads.join('|'));
+    const expectedCode = 'MMI-' + rootHash.substring(0, 12).toUpperCase();
+    if (code.toUpperCase() === expectedCode) {
+      codeNote = ' Verification code matches chain root (' + expectedCode + ').';
+    } else {
+      codeMismatch = true;
+      codeNote = ' Verification code mismatch (expected ' + expectedCode + ', got ' + code + ').';
+    }
+  }
+
+  if (allIntact && !codeMismatch) {
+    result.className = 'result pass';
+    title.textContent = 'Chain intact (' + totalEntries + ' entries across ' + reports.length + ' chain' + (reports.length === 1 ? '' : 's') + ')';
+    text.textContent = 'Every SHA-256 link recomputed cleanly and matches its stored chain hash.' + codeNote;
+  } else {
+    result.className = 'result fail';
+    const brokenCount = reports.reduce((s, r) => s + r.report.broken.length, 0);
+    title.textContent = codeMismatch && allIntact
+      ? 'Verification code mismatch'
+      : 'Chain integrity FAILED (' + brokenCount + ' broken link' + (brokenCount === 1 ? '' : 's') + ')';
+    text.textContent = (allIntact ? '' : 'One or more entries were altered or unlinked after sealing.') + codeNote;
+  }
+
+  detail.innerHTML = '<div style="margin-top:12px;max-height:260px;overflow-y:auto">' +
+    reports.map(({ incidentId, report }) =>
+      report.details.map(e =>
+        '<div class="chain-entry' + (e.ok ? '' : ' bad') + '">' +
+        '[' + escapeHtml(incidentId) + '] #' + e.index + ' ' +
+        escapeHtml(e.evidenceId) + ' — ' +
+        (e.ok
+          ? 'OK (' + escapeHtml((e.chainHash || '').substring(0, 16)) + '…)'
+          : 'FAIL: ' + escapeHtml(e.reason || 'invalid')) +
+        '</div>'
+      ).join('')
+    ).join('') + '</div>';
+}
+
+// Prefill verification code from query string if scanned from PDF QR code
+(function prefillFromQuery() {
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  if (code) document.getElementById('code').value = code;
+})();
+</script>
+</body>
+</html>
