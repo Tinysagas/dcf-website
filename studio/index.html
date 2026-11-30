@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>MMI MYO Studio — Question Tree &amp; PDF Form Mapper</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">MYO</div>
+      <div>
+        <h1>MMI &amp; Candour — Make Your Own Studio</h1>
+        <small>Visual Question Tree Builder, Abuse Module Branching &amp; PDF Form Mapper</small>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="builder">1. Question Tree</button>
+      <button class="tab-btn" data-tab="flowchart">2. Flowchart &amp; Check</button>
+      <button class="tab-btn" data-tab="pdf">3. PDF Form Mapper</button>
+      <button class="tab-btn" data-tab="simulator">4. Simulate &amp; Publish</button>
+    </nav>
+
+    <div class="header-actions">
+      <span id="validationPill" class="pill ok">Valid</span>
+      <select id="loaderSelect" style="width: 210px">
+        <option value="">Load module or template...</option>
+        <optgroup label="Starter Templates">
+          <option value="tpl:dv_abuse">Template: DV Abuse Module (VIC FVIO1)</option>
+          <option value="tpl:candour_f72">Template: Candour Bullying (Fair Work F72)</option>
+          <option value="tpl:elder_vcat">Template: Elder Financial Abuse (VCAT)</option>
+          <option value="tpl:blank">Template: Blank Custom MYO Module</option>
+        </optgroup>
+        <optgroup id="localTreesGroup" label="Local Repo (app/config)"></optgroup>
+      </select>
+      <label class="btn" style="cursor:pointer">
+        Import JSON
+        <input id="importJsonInput" type="file" accept=".json" hidden />
+      </label>
+      <button id="exportJsonBtn" class="primary">Export JSON</button>
+    </div>
+  </header>
+
+  <section class="meta-bar">
+    <div class="field-group">
+      <label>Module ID (slug)</label>
+      <input id="metaId" placeholder="e.g. elder-financial-abuse" />
+    </div>
+    <div class="field-group">
+      <label>Module Display Name</label>
+      <input id="metaName" placeholder="e.g. Elder Financial Abuse (VIC)" />
+    </div>
+    <div class="field-group">
+      <label>Product</label>
+      <select id="metaProduct">
+        <option value="mmi">MMI</option>
+        <option value="candour">Candour</option>
+        <option value="custom">Custom MYO</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label>Category</label>
+      <input id="metaCategory" placeholder="abuse_module" />
+    </div>
+    <div class="field-group">
+      <label>Jurisdiction</label>
+      <input id="metaJurisdiction" placeholder="AU-VIC" />
+    </div>
+    <div class="field-group">
+      <label>Locale / Status</label>
+      <div style="display:flex; gap:6px">
+        <select id="metaLocale">
+          <option value="en-AU">en-AU</option>
+          <option value="en-GB">en-GB</option>
+          <option value="en-US">en-US</option>
+        </select>
+        <select id="metaStatus">
+          <option value="draft">Draft</option>
+          <option value="published">Published</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <!-- TAB 1: QUESTION TREE BUILDER -->
+    <section id="tab-builder" class="tab-panel active">
+      <div class="split-2">
+        <aside class="card">
+          <div class="card-header">
+            <h2>Phases &amp; Abuse Branches</h2>
+            <div style="display:flex; gap:5px">
+              <button id="addPhaseBtn" class="small">+ Phase</button>
+              <button id="addBranchBtn" class="small primary">+ Abuse Branch</button>
+            </div>
+          </div>
+          <p class="muted" style="margin-top:0">
+            Core phases run in order; <strong>Abuse Branches</strong> (<code>phase_3_*</code>) are entered automatically when selected in a multi-choice decision point.
+          </p>
+          <div id="phaseList"></div>
+        </aside>
+
+        <div>
+          <div class="card" id="phaseSettingsCard">
+            <div class="card-header">
+              <h2 id="activePhaseHeading">Phase Settings</h2>
+              <div style="display:flex; gap:6px">
+                <button id="addQuestionBtn" class="primary">+ Add Question</button>
+                <button id="deletePhaseBtn" class="danger small">Delete Phase</button>
+              </div>
+            </div>
+            <div class="q-grid-2">
+              <div class="field-group">
+                <label>Phase ID (referenced by branches/jumps)</label>
+                <input id="phaseIdInput" />
+              </div>
+              <div class="field-group">
+                <label>Phase Display Name</label>
+                <input id="phaseNameInput" />
+              </div>
+            </div>
+            <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; cursor:pointer">
+              <input id="phaseCheckpointInput" type="checkbox" style="width:auto" />
+              Save checkpoint here (allows survivor to pause &amp; resume safely)
+            </label>
+          </div>
+
+          <div id="questionList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FLOWCHART & VALIDATOR -->
+    <section id="tab-flowchart" class="tab-panel">
+      <div class="split-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Tree Integrity Checker</h2>
+            <button id="revalidateBtn" class="small">Re-check</button>
+          </div>
+          <div id="validationSummary"></div>
+          <hr style="border-color: var(--border); margin: 12px 0" />
+          <h3>Module Statistics</h3>
+          <div id="moduleStats" class="muted"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Live Decision Flowchart</h2>
+            <span class="muted">Click any question node to edit it</span>
+          </div>
+          <div id="flowchartWrap" class="graph-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PDF FORM MAPPER -->
+    <section id="tab-pdf" class="tab-panel">
+      <div class="split-2">
+        <aside class="card">
+          <div class="card-header">
+            <h2>Mapped PDF Forms</h2>
+            <button id="addPdfFormBtn" class="small primary">+ New Form</button>
+          </div>
+          <div id="pdfFormList"></div>
+
+          <hr style="border-color: var(--border); margin: 14px 0" />
+          <h3>Official Fillable PDF Inspector (AcroForm)</h3>
+          <p class="muted">
+            Upload any official government fillable PDF (e.g. VIC FVIO1, NSW ADVO, UK FL401, Fair Work F72) to extract its real AcroForm field names and bind them with one click.
+          </p>
+          <label class="btn primary" style="display:block; text-align:center; margin-bottom:10px; cursor:pointer">
+            Upload Official Fillable PDF
+            <input id="uploadAcroPdfInput" type="file" accept=".pdf" hidden />
+          </label>
+          <div id="acroPdfStatus" class="muted">No fillable PDF loaded yet (declarative PDF generation works out of the box).</div>
+          <div id="acroFieldPalette" style="margin-top:8px"></div>
+        </aside>
+
+        <div id="pdfFormEditorWrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SIMULATOR & PUBLISH -->
+    <section id="tab-simulator" class="tab-panel">
+      <div class="split-equal">
+        <div class="card">
+          <div class="card-header">
+            <h2>Interactive Conversation Simulator</h2>
+            <div style="display:flex; gap:8px; align-items:center">
+              <label style="display:inline-flex; gap:5px; align-items:center; font-size:12.5px">
+                <input id="simYouthToggle" type="checkbox" style="width:auto" /> Youth copy
+              </label>
+              <button id="simResetBtn" class="small primary">Restart Run</button>
+            </div>
+          </div>
+          <div id="simChat" class="sim-chat"></div>
+          <div id="simInputArea" style="margin-top:12px"></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h2>Live Mapped PDF Field Preview</h2>
+              <div style="display:flex; gap:6px">
+                <select id="simPdfSelect" style="width:200px"></select>
+                <button id="generateTestPdfBtn" class="primary small">Download Test PDF</button>
+              </div>
+            </div>
+            <div id="simPdfPreview" class="muted">Answer questions on the left to watch mapped court/PDF fields populate live.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Save Local or Publish to Firebase Backend</h2>
+            </div>
+            <p class="muted" style="margin-top:0">
+              Save directly into <code>app/config/myo-modules/</code> (when launched via <code>start-studio.ps1</code>) OR publish live to Firebase Cloud Functions (<code>myoApi</code>) so apps cache the new module offline.
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px">
+              <button id="saveLocalMyoBtn" class="primary">Save to app/config/myo-modules/</button>
+              <button id="saveLocalBundledBtn">Save to app/config/question-trees/</button>
+              <button id="generateAllVoiceBtn">Generate ElevenLabs Voice Prompts</button>
+            </div>
+
+            <div class="field-group" style="margin-bottom:8px">
+              <label>Target Cloud Region Preset</label>
+              <select id="cloudRegionPreset">
+                <option value="https://australia-southeast1-dcf-mmi-au.cloudfunctions.net/myoApi">Australia (dcf-mmi-au — australia-southeast1)</option>
+                <option value="https://europe-west2-dcf-mmi-gb.cloudfunctions.net/myoApi">United Kingdom (dcf-mmi-gb — europe-west2)</option>
+              </select>
+            </div>
+
+            <div class="q-grid-2">
+              <div class="field-group">
+                <label>Firebase MYO API Base URL</label>
+                <input id="cloudApiUrl" placeholder="https://australia-southeast1-dcf-mmi-au.cloudfunctions.net/myoApi" />
+              </div>
+              <div class="field-group">
+                <label>Studio Admin Key (X-MMI-Studio-Key)</label>
+                <input id="cloudStudioKey" type="password" placeholder="Optional admin key for cloud publish" />
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <button id="cloudListBtn">List Cloud Modules</button>
+              <button id="cloudSaveDraftBtn">Save Cloud Draft</button>
+              <button id="cloudPublishBtn" class="primary">Publish Live Version</button>
+            </div>
+            <pre id="cloudLog" class="mono muted" style="background:#0b0f14; padding:10px; border-radius:7px; margin-top:10px; max-height:160px; overflow:auto">Ready.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

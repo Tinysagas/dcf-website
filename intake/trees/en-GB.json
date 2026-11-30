@@ -1,0 +1,823 @@
+{
+  "version": "1.0",
+  "locale": "en-GB",
+  "fallbackQuestions": [
+    "Q1.1",
+    "Q1.2",
+    "Q1.3",
+    "Q2.1"
+  ],
+  "phases": {
+    "phase_0": {
+      "name": "Safety Check",
+      "checkpoint": false,
+      "questions": {
+        "Q0.1": {
+          "text": "Are you somewhere safe right now?",
+          "textYouth": "Are you safe right now?",
+          "voiceFile": "q0-1.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes, I'm safe",
+              "next": "Q1.1"
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "next": "mode_2_silent"
+            }
+          ]
+        }
+      }
+    },
+    "phase_1": {
+      "name": "What Happened",
+      "checkpoint": true,
+      "questions": {
+        "Q1.1": {
+          "text": "Can you tell me what happened?",
+          "textYouth": "Can you tell me what happened?",
+          "voiceFile": "q1-1.aac",
+          "responseType": "voice",
+          "comfortPrompt": {
+            "afterSilenceSeconds": 10,
+            "text": "Take your time. There's no rush.",
+            "voiceFile": "comfort-1.aac"
+          },
+          "extractionHints": [
+            "narrative"
+          ],
+          "next": "Q1.2"
+        },
+        "Q1.2": {
+          "text": "When did this happen?",
+          "textYouth": "When did this happen?",
+          "voiceFile": "q1-2.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "date",
+            "time",
+            "relative_time"
+          ],
+          "next": "Q1.3"
+        },
+        "Q1.3": {
+          "text": "Where did it happen?",
+          "textYouth": "Where did it happen?",
+          "voiceFile": "q1-3.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "address",
+            "location"
+          ],
+          "next": "Q2.1"
+        }
+      }
+    },
+    "phase_2": {
+      "name": "Details",
+      "checkpoint": false,
+      "questions": {
+        "Q2.1": {
+          "text": "Who was involved?",
+          "textYouth": "Who was involved?",
+          "voiceFile": "q2-1.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "person_name",
+            "relationship"
+          ],
+          "next": "Q2.2"
+        },
+        "Q2.2": {
+          "text": "Were there any witnesses?",
+          "voiceFile": "q2-2.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "next": "Q2.2a"
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "next": "Q2.3"
+            },
+            {
+              "value": "unsure",
+              "label": "I'm not sure",
+              "next": "Q2.3"
+            }
+          ]
+        },
+        "Q2.2a": {
+          "text": "Can you tell me about them?",
+          "voiceFile": "q2-2a.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "person_name",
+            "relationship"
+          ],
+          "next": "Q2.3"
+        },
+        "Q2.3": {
+          "text": "What best describes what happened?",
+          "textYouth": "Which of these sounds like what happened?",
+          "voiceFile": "q2-3.aac",
+          "responseType": "multi_select",
+          "minSelect": 1,
+          "options": [
+            {
+              "value": "physical_violence",
+              "label": "Physical violence",
+              "branch": "phase_3_pv"
+            },
+            {
+              "value": "emotional_abuse",
+              "label": "Emotional or verbal abuse",
+              "branch": "phase_3_ea"
+            },
+            {
+              "value": "sexual_assault",
+              "label": "Sexual assault",
+              "branch": "phase_3_sa"
+            },
+            {
+              "value": "stalking",
+              "label": "Stalking or surveillance",
+              "branch": "phase_3_st"
+            },
+            {
+              "value": "coercive_control",
+              "label": "Controlling or coercive behaviour",
+              "branch": "phase_3_cc"
+            },
+            {
+              "value": "financial_abuse",
+              "label": "Financial abuse",
+              "branch": "phase_3_fa"
+            },
+            {
+              "value": "property_damage",
+              "label": "Property damage",
+              "branch": "phase_3_pd"
+            }
+          ],
+          "next": "selected_branches"
+        }
+      }
+    },
+    "phase_3_pv": {
+      "name": "Physical Violence Details",
+      "checkpoint": false,
+      "branchType": "physical_violence",
+      "questions": {
+        "Q3.PV.1": {
+          "text": "Would you like to take photos of any injuries?",
+          "voiceFile": "q3-pv-1.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "action": "open_camera",
+              "next": "Q3.PV.2"
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "next": "Q3.PV.2"
+            },
+            {
+              "value": "later",
+              "label": "Maybe later",
+              "next": "Q3.PV.2"
+            }
+          ]
+        },
+        "Q3.PV.2": {
+          "text": "Did you need medical attention?",
+          "voiceFile": "q3-pv-2.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes_received",
+              "label": "Yes, I got help",
+              "next": "Q3.PV.3"
+            },
+            {
+              "value": "yes_not_received",
+              "label": "Yes, but I didn't get help",
+              "next": "Q3.PV.3"
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "next": "Q3.PV.3"
+            }
+          ]
+        },
+        "Q3.PV.3": {
+          "text": "Has this happened before?",
+          "voiceFile": "q3-pv-3.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "next": "Q3.PV.4"
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "next": "phase_3_end"
+            },
+            {
+              "value": "unsure",
+              "label": "I'm not sure",
+              "next": "phase_3_end"
+            }
+          ]
+        },
+        "Q3.PV.4": {
+          "text": "Can you tell me about the other times?",
+          "voiceFile": "q3-pv-4.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "date",
+            "narrative"
+          ],
+          "next": "phase_3_end"
+        }
+      }
+    },
+    "phase_3_ea": {
+      "name": "Emotional Abuse",
+      "checkpoint": false,
+      "branchType": "emotional_abuse",
+      "questions": {
+        "Q3.EA.1": {
+          "text": "Can you describe what was said or done?",
+          "voiceFile": "q3-ea-1.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "narrative"
+          ],
+          "next": "Q3.EA.2"
+        },
+        "Q3.EA.2": {
+          "text": "How often does this happen?",
+          "voiceFile": "q3-ea-2.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "daily",
+              "label": "Every day or most days"
+            },
+            {
+              "value": "weekly",
+              "label": "A few times a week"
+            },
+            {
+              "value": "occasionally",
+              "label": "Now and then"
+            },
+            {
+              "value": "first_time",
+              "label": "This was the first time"
+            }
+          ],
+          "next": "phase_3_end"
+        }
+      }
+    },
+    "phase_3_sa": {
+      "name": "Sexual Assault",
+      "checkpoint": false,
+      "branchType": "sexual_assault",
+      "questions": {
+        "Q3.SA.1": {
+          "text": "Would you like to write down anything about what happened? Only share what feels comfortable.",
+          "textYouth": "You can write down what happened if you want to. Only share what feels okay.",
+          "voiceFile": "q3-sa-1.aac",
+          "responseType": "voice",
+          "comfortPrompt": {
+            "afterSilenceSeconds": 15,
+            "text": "You don't have to share anything you're not ready to. Whatever you say is enough.",
+            "voiceFile": "comfort-sa.aac"
+          },
+          "extractionHints": [
+            "narrative"
+          ],
+          "next": "Q3.SA.2"
+        },
+        "Q3.SA.2": {
+          "text": "Do you know the person who did this?",
+          "textYouth": "Do you know who did this?",
+          "voiceFile": "q3-sa-2.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "next": "Q3.SA.3"
+            },
+            {
+              "value": "no",
+              "label": "No — I don't know them",
+              "next": "Q3.SA.4"
+            }
+          ]
+        },
+        "Q3.SA.3": {
+          "text": "What is their name?",
+          "voiceFile": "q3-sa-3.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "person_name",
+            "relationship"
+          ],
+          "next": "Q3.SA.4"
+        },
+        "Q3.SA.4": {
+          "text": "Would you like to see support services that can help?",
+          "voiceFile": "q3-sa-4.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "action": "show_crisis_sa",
+              "next": "phase_3_end"
+            },
+            {
+              "value": "no",
+              "label": "Not right now",
+              "next": "phase_3_end"
+            }
+          ]
+        }
+      }
+    },
+    "phase_3_st": {
+      "name": "Stalking Details",
+      "checkpoint": false,
+      "branchType": "stalking",
+      "questions": {
+        "Q3.ST.1": {
+          "text": "How did they contact or approach you?",
+          "voiceFile": "q3-st-1.aac",
+          "responseType": "multi_select",
+          "minSelect": 1,
+          "options": [
+            {
+              "value": "in_person",
+              "label": "In person"
+            },
+            {
+              "value": "phone_calls",
+              "label": "Phone calls"
+            },
+            {
+              "value": "text_messages",
+              "label": "Text or messages"
+            },
+            {
+              "value": "social_media",
+              "label": "Social media"
+            },
+            {
+              "value": "email",
+              "label": "Email"
+            },
+            {
+              "value": "following",
+              "label": "Following me"
+            },
+            {
+              "value": "showing_up",
+              "label": "Showing up uninvited"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "next": "Q3.ST.2"
+        },
+        "Q3.ST.2": {
+          "text": "How long has this been going on?",
+          "voiceFile": "q3-st-2.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "date",
+            "relative_time"
+          ],
+          "next": "Q3.ST.3"
+        },
+        "Q3.ST.3": {
+          "text": "Would you like to add screenshots or other evidence?",
+          "voiceFile": "q3-st-3.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "action": "open_camera",
+              "next": "Q3.ST.4"
+            },
+            {
+              "value": "no",
+              "label": "Not now",
+              "next": "Q3.ST.4"
+            }
+          ]
+        },
+        "Q3.ST.4": {
+          "text": "Were there any witnesses to any of this?",
+          "voiceFile": "q3-st-4.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "person_name"
+          ],
+          "next": "phase_3_end"
+        }
+      }
+    },
+    "phase_3_cc": {
+      "name": "Coercive Control",
+      "checkpoint": false,
+      "branchType": "coercive_control",
+      "questions": {
+        "Q3.CC.1": {
+          "text": "What happened today?",
+          "voiceFile": "q3-cc-1.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "narrative"
+          ],
+          "next": "Q3.CC.2"
+        },
+        "Q3.CC.2": {
+          "text": "Has this kind of thing happened before?",
+          "voiceFile": "q3-cc-2.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "next": "Q3.CC.3"
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "next": "phase_3_end"
+            },
+            {
+              "value": "unsure",
+              "label": "I'm not sure",
+              "next": "phase_3_end"
+            }
+          ]
+        },
+        "Q3.CC.3": {
+          "text": "Can you describe the pattern?",
+          "voiceFile": "q3-cc-3.aac",
+          "responseType": "voice",
+          "comfortPrompt": {
+            "afterSilenceSeconds": 10,
+            "text": "Even small details can help build the picture over time.",
+            "voiceFile": "comfort-cc.aac"
+          },
+          "extractionHints": [
+            "narrative",
+            "date"
+          ],
+          "next": "phase_3_end"
+        }
+      }
+    },
+    "phase_3_fa": {
+      "name": "Financial Abuse",
+      "checkpoint": false,
+      "branchType": "financial_abuse",
+      "questions": {
+        "Q3.FA.1": {
+          "text": "What type of financial control is happening?",
+          "voiceFile": "q3-fa-1.aac",
+          "responseType": "multi_select",
+          "minSelect": 1,
+          "options": [
+            {
+              "value": "access_denied",
+              "label": "Won't let me access money"
+            },
+            {
+              "value": "monitoring",
+              "label": "Monitors my spending"
+            },
+            {
+              "value": "debt",
+              "label": "Put debts in my name"
+            },
+            {
+              "value": "work_prevented",
+              "label": "Stops me from working"
+            },
+            {
+              "value": "other",
+              "label": "Other"
+            }
+          ],
+          "next": "Q3.FA.2"
+        },
+        "Q3.FA.2": {
+          "text": "Do you have access to any money of your own?",
+          "voiceFile": "q3-fa-2.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "limited",
+              "label": "Some, but it's controlled"
+            }
+          ],
+          "next": "phase_3_end"
+        }
+      }
+    },
+    "phase_3_pd": {
+      "name": "Property Damage",
+      "checkpoint": false,
+      "branchType": "property_damage",
+      "questions": {
+        "Q3.PD.1": {
+          "text": "What was damaged?",
+          "voiceFile": "q3-pd-1.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "item"
+          ],
+          "next": "Q3.PD.2"
+        },
+        "Q3.PD.2": {
+          "text": "Do you know the approximate value?",
+          "voiceFile": "q3-pd-2.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "amount"
+          ],
+          "next": "Q3.PD.3"
+        },
+        "Q3.PD.3": {
+          "text": "Would you like to take photos?",
+          "voiceFile": "q3-pd-3.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "action": "open_camera",
+              "next": "phase_3_end"
+            },
+            {
+              "value": "no",
+              "label": "Not now",
+              "next": "phase_3_end"
+            }
+          ]
+        }
+      }
+    },
+    "phase_4": {
+      "name": "Safety and Risk",
+      "checkpoint": true,
+      "questions": {
+        "Q4.1": {
+          "text": "Does the other person have access to any firearms or weapons?",
+          "textYouth": "Does the other person have any weapons?",
+          "voiceFile": "q4-1.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "next": "Q4.1_escalation"
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "next": "Q4.2"
+            },
+            {
+              "value": "unsure",
+              "label": "I'm not sure",
+              "next": "Q4.2"
+            }
+          ],
+          "triggers": {
+            "Q4.1_escalation": {
+              "type": "safety_flag",
+              "message": "Your safety is the priority right now. If you are in immediate danger, call 999. If you can't speak, call 999 and press 55 when asked.",
+              "action": "show_000_button",
+              "metadata": {
+                "firearmsFlag": true
+              },
+              "next": "Q4.2"
+            }
+          }
+        },
+        "Q4.2": {
+          "text": "Are there children in the home?",
+          "textYouth": "Are there other young people or children at home?",
+          "voiceFile": "q4-2.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "next": "Q4.2a"
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "next": "Q4.3"
+            }
+          ]
+        },
+        "Q4.2a": {
+          "text": "Can you tell me their names and ages?",
+          "voiceFile": "q4-2a.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "person_name",
+            "age"
+          ],
+          "next": "Q4.3"
+        },
+        "Q4.3": {
+          "text": "Have you spoken to the police about this?",
+          "voiceFile": "q4-3.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "next": "Q4.3a"
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "next": "Q4.5"
+            },
+            {
+              "value": "not_yet",
+              "label": "Not yet",
+              "next": "Q4.5"
+            }
+          ]
+        },
+        "Q4.3a": {
+          "text": "Do you remember the police station or the officer's name?",
+          "voiceFile": "q4-3a.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "person_name",
+            "location"
+          ],
+          "next": "Q4.5"
+        },
+        "Q4.5": {
+          "text": "Has the other person threatened or harmed a pet or animal?",
+          "textYouth": "Has this person hurt or threatened to hurt a pet?",
+          "voiceFile": "q4-5.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "next": "Q4.5a"
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "next": "Q4.6"
+            },
+            {
+              "value": "no_pets",
+              "label": "No pets",
+              "next": "Q4.6"
+            }
+          ]
+        },
+        "Q4.5a": {
+          "text": "Can you tell me what happened to the animal?",
+          "voiceFile": "q4-5a.aac",
+          "responseType": "voice",
+          "extractionHints": [
+            "item"
+          ],
+          "comfortPrompt": {
+            "afterSilenceSeconds": 10,
+            "text": "Take your time. This is important.",
+            "voiceFile": "comfort-pet.aac"
+          },
+          "next": "Q4.6"
+        },
+        "Q4.6": {
+          "text": "Is there anything else you'd like to add?",
+          "voiceFile": "q4-4.aac",
+          "responseType": "voice",
+          "comfortPrompt": {
+            "afterSilenceSeconds": 8,
+            "text": "That's completely fine. You've shared a lot today.",
+            "voiceFile": "comfort-closing.aac"
+          },
+          "next": "phase_5"
+        }
+      }
+    },
+    "phase_5": {
+      "name": "Closing",
+      "checkpoint": false,
+      "questions": {
+        "Q5.1": {
+          "text": "Thank you for sharing that. Everything you've told me has been recorded and sealed.",
+          "voiceFile": "q5-1.aac",
+          "responseType": "button",
+          "options": [
+            {
+              "value": "review",
+              "label": "Review what was captured",
+              "action": "show_summary"
+            },
+            {
+              "value": "done",
+              "label": "I'm done for now",
+              "action": "seal_and_close"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "comfortPrompts": {
+    "generic": [
+      {
+        "text": "Take your time. There's no rush.",
+        "voiceFile": "comfort-1.aac"
+      },
+      {
+        "text": "You're doing really well.",
+        "voiceFile": "comfort-2.aac"
+      },
+      {
+        "text": "Whatever you share is enough.",
+        "voiceFile": "comfort-3.aac"
+      }
+    ]
+  },
+  "actions": {
+    "open_camera": {
+      "type": "navigate",
+      "target": "camera_capture"
+    },
+    "show_crisis_sa": {
+      "type": "navigate",
+      "target": "crisis_support",
+      "filter": "sexual_assault"
+    },
+    "show_000_button": {
+      "type": "inline_safety",
+      "phoneNumber": "999"
+    },
+    "show_summary": {
+      "type": "navigate",
+      "target": "summary_screen"
+    },
+    "seal_and_close": {
+      "type": "seal_incident",
+      "navigate": "home"
+    },
+    "mode_2_silent": {
+      "type": "navigate",
+      "target": "mode2_silent_capture"
+    }
+  },
+  "recordingConsentWarnings": {
+    "GB-ENG": null,
+    "GB-WLS": null,
+    "GB-SCT": null,
+    "GB-NIR": null
+  }
+}

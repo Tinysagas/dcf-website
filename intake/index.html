@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Calc+</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Quick-Exit Bar (REQ-OMNI-02) -->
+  <header id="intakeHeader" class="top-bar">
+    <div class="brand" id="tripleTapZone" title="Triple-click for instant exit">
+      <span class="dot"></span>
+      <span>Private Intake</span>
+    </div>
+    <div class="top-actions">
+      <button id="privacyToggleBtn" class="btn-ghost" type="button" title="Toggle reduced contrast">
+        Privacy Mode: ON
+      </button>
+      <button id="quickExitBtn" class="btn-exit" type="button" title="Press Esc to exit immediately">
+        Quick Exit (Esc)
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Zero-Knowledge Intake App -->
+  <main id="intakeApp" class="container privacy-active">
+    <section id="setupView" class="card">
+      <h1>Record what happened privately</h1>
+      <p class="muted">
+        Everything you speak or type is encrypted inside your browser using AES-256-GCM
+        before leaving this page. No unencrypted text or audio is ever stored on disk or sent to a server.
+      </p>
+
+      <label for="localeSelect">Region &amp; Question Tree</label>
+      <select id="localeSelect">
+        <option value="en-AU">Australia (en-AU — 000)</option>
+        <option value="en-GB">United Kingdom (en-GB — 999)</option>
+      </select>
+
+      <label for="secretWordInput">Vault Secret Word / Passphrase (stays in browser RAM only)</label>
+      <input id="secretWordInput" type="password" autocomplete="off" spellcheck="false"
+             placeholder="Enter at least 4 characters">
+
+      <button id="startIntakeBtn" class="btn-primary" type="button">Start private record</button>
+    </section>
+
+    <section id="questionView" class="card hidden">
+      <div class="q-meta">
+        <span id="phaseBadge" class="badge">Phase 1</span>
+        <button id="modeSwitchBtn" class="btn-ghost" type="button">Switch to voice</button>
+      </div>
+      <h2 id="questionText">Loading question...</h2>
+
+      <div id="audioPromptRow" class="audio-row">
+        <button id="playPromptBtn" class="btn-ghost" type="button">Listen (ElevenLabs Therapist Voice)</button>
+      </div>
+
+      <!-- Button / Multi-select options -->
+      <div id="optionsContainer" class="options hidden"></div>
+
+      <!-- Voice recording controls -->
+      <div id="voiceContainer" class="voice-box hidden">
+        <button id="recordBtn" class="btn-record" type="button">Start microphone recording</button>
+        <p id="recordStatus" class="muted">Audio stays in browser RAM until encrypted.</p>
+      </div>
+
+      <!-- Typed answer input -->
+      <div id="textContainer" class="text-box">
+        <textarea id="answerInput" rows="4" placeholder="Type your answer privately..."></textarea>
+      </div>
+
+      <div class="nav-row">
+        <button id="nextBtn" class="btn-primary" type="button">Next</button>
+        <button id="finishBtn" class="btn-secondary" type="button">Finish &amp; Seal</button>
+      </div>
+    </section>
+
+    <section id="sealedView" class="card hidden">
+      <h1>Record sealed (Zero-Knowledge)</h1>
+      <p class="muted">
+        Your answers have been encrypted client-side with AES-256-GCM and linked into a
+        tamper-evident SHA-256 hash chain tagged with channel <code>web_portal</code>.
+      </p>
+      <div class="seal-box">
+        <div><strong>Verification Code:</strong> <code id="verifyCodeOut"></code></div>
+        <div><strong>Channel Provenance:</strong> <code>web_portal</code></div>
+        <div><strong>Hash Chain Head:</strong> <code id="chainHeadOut"></code></div>
+      </div>
+      <button id="downloadBundleBtn" class="btn-primary" type="button">Download Encrypted Vault Bundle (.json)</button>
+      <button id="wipeAndExitBtn" class="btn-exit full" type="button">Wipe Memory &amp; Exit to Calculator</button>
+    </section>
+  </main>
+
+  <!-- Instant Calculator Disguise (REQ-OMNI-02) -->
+  <main id="calcDisguise" class="calc-shell hidden" aria-label="Calculator">
+    <div class="calc-card">
+      <div id="calcDisplay" class="calc-display">0</div>
+      <div class="calc-grid">
+        <button type="button" data-calc="C">C</button>
+        <button type="button" data-calc="÷">÷</button>
+        <button type="button" data-calc="×">×</button>
+        <button type="button" data-calc="⌫">⌫</button>
+        <button type="button" data-calc="7">7</button>
+        <button type="button" data-calc="8">8</button>
+        <button type="button" data-calc="9">9</button>
+        <button type="button" data-calc="-">-</button>
+        <button type="button" data-calc="4">4</button>
+        <button type="button" data-calc="5">5</button>
+        <button type="button" data-calc="6">6</button>
+        <button type="button" data-calc="+">+</button>
+        <button type="button" data-calc="1">1</button>
+        <button type="button" data-calc="2">2</button>
+        <button type="button" data-calc="3">3</button>
+        <button type="button" data-calc="=" class="eq">=</button>
+        <button type="button" data-calc="0" class="zero">0</button>
+        <button type="button" data-calc=".">.</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="crypto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
