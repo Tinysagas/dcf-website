@@ -21,6 +21,7 @@
   --charcoal-soft: #3A4A5A;
   --sage: #A8C5B8;
   --sage-light: #D0E0D6;
+  --coral-deep: #905848; /* WCAG AA-compliant coral for text on cream/cream-warm backgrounds */
 }
 
 body {
@@ -47,7 +48,7 @@ nav {
   letter-spacing: 0.5px;
 }
 .nav-logo span { color: var(--coral); }
-.nav-links { display:flex; gap:32px; }
+.nav-links { display:flex; align-items:center; gap:28px; }
 .nav-links a {
   color: var(--sage-light);
   text-decoration: none;
@@ -55,8 +56,57 @@ nav {
   font-weight: 500;
   transition: color 0.2s;
 }
-.nav-links a:hover { color: var(--cream); }
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--cream); }
 .nav-links a.active { color: var(--coral-light); }
+.nav-toggle {
+  display: none;
+  width: 40px; height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.nav-toggle-bars {
+  position: relative;
+  display: block;
+  width: 22px; height: 2px;
+  background: var(--cream);
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+.nav-toggle-bars::before, .nav-toggle-bars::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 22px; height: 2px;
+  background: var(--cream);
+  border-radius: 2px;
+  transition: transform 0.2s, top 0.2s;
+}
+.nav-toggle-bars::before { top: -7px; }
+.nav-toggle-bars::after { top: 7px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { top: 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { top: 0; transform: rotate(-45deg); }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--coral-light);
+  outline-offset: 2px;
+}
+.skip-link {
+  position: absolute;
+  left: 8px; top: -60px;
+  background: var(--cream);
+  color: var(--charcoal);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  z-index: 1000;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 8px; }
 
 /* ===== HERO ===== */
 .hero {
@@ -172,7 +222,7 @@ nav {
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--coral);
+  color: var(--coral-deep);
   margin-bottom: 6px;
 }
 .section-header h2 {
@@ -246,7 +296,7 @@ nav {
   margin-bottom: 6px;
 }
 .slide-charcoal .eyebrow, .slide-teal .eyebrow { color: var(--coral-light); }
-.slide-cream .eyebrow { color: var(--coral); }
+.slide-cream .eyebrow { color: var(--coral-deep); }
 
 .carousel-slide h3 {
   font-family: 'Libre Baskerville', Georgia, serif;
@@ -353,34 +403,104 @@ footer {
 footer a { color: var(--coral-light); text-decoration: none; }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 768px) {
-  nav { padding: 0 20px; }
-  .nav-links { gap: 16px; }
-  .nav-links a { font-size: 13px; }
-  .hero { padding: 100px 24px 60px; }
+@media (max-width: 900px) {
+  nav { padding: 0 16px; }
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background: rgba(30,42,53,0.98);
+    backdrop-filter: blur(12px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+  .nav-links.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    visibility: visible;
+  }
+  .nav-links a {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* App no longer locks each section to exactly one screen on mobile —
+     content flows and scrolls naturally so nothing is ever clipped. */
+  body { overflow-x: hidden; }
+  .hero { height: auto; min-height: 100dvh; padding: 110px 24px 90px; overflow: visible; }
   .hero-calculator { width: 160px; height: 272px; padding: 16px; margin-bottom: 36px; }
   .calc-display { font-size: 24px; padding: 12px; min-height: 44px; }
   .calc-btn { font-size: 14px; }
-  .paths { flex-direction: column; align-items: center; }
-  .path-btn { min-width: 280px; }
-  .section { padding: 80px 20px 60px; }
-  .carousel-slide { padding: 36px 28px; min-height: 440px; }
+  .paths { flex-direction: column; align-items: center; width: 100%; }
+  .path-btn { min-width: 0; width: 100%; max-width: 320px; }
+
+  .section {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    padding: 90px 20px 90px;
+  }
+  .carousel-container { flex: none; }
+  .carousel { overflow: visible; border-radius: 16px; }
+  .carousel-track {
+    display: block;
+    height: auto;
+    transform: none !important;
+  }
+  .carousel-slide {
+    display: none;
+    min-width: 0;
+    width: 100%;
+    min-height: 0;
+    padding: 28px 20px;
+    overflow-y: visible;
+  }
+  .carousel-slide.slide-active { display: flex; }
   .slide-cards { flex-direction: column; }
+  .carousel-controls { margin-top: 16px; }
   .crisis-numbers { flex-direction: column; gap: 12px; }
+
+  /* Fixed footer becomes a normal in-flow bar so it never overlaps content */
+  footer[style] {
+    position: static !important;
+    padding: 14px 20px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-calculator { width: 136px; height: 232px; }
+  .path-btn { max-width: 100%; }
+  .carousel-slide { padding: 24px 16px; }
 }
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 <!-- NAV -->
 <nav>
   <div class="nav-logo">Digital Compass <span>Foundation</span></div>
-  <div class="nav-links">
-    <a href="#" onclick="showHome()" class="active" id="nav-home">Home</a>
-    <a href="#" onclick="showSection('survivors')" id="nav-survivors">I need help</a>
-    <a href="#" onclick="showSection('professionals')" id="nav-professionals">Professionals</a>
-    <a href="#" onclick="showSection('funders')" id="nav-funders">Partners</a>
-    <a href="#" onclick="showSection('technology')" id="nav-technology">Technology</a>
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" onclick="toggleNavMenu()">
+    <span class="nav-toggle-bars" aria-hidden="true"></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="#" onclick="showHome(); closeNavMenu(); return false;" class="active" id="nav-home" aria-current="page">Home</a>
+    <a href="#" onclick="showSection('survivors'); closeNavMenu(); return false;" id="nav-survivors">I need help</a>
+    <a href="#" onclick="showSection('professionals'); closeNavMenu(); return false;" id="nav-professionals">Professionals</a>
+    <a href="#" onclick="showSection('funders'); closeNavMenu(); return false;" id="nav-funders">Partners</a>
+    <a href="#" onclick="showSection('technology'); closeNavMenu(); return false;" id="nav-technology">Technology</a>
     <a href="packs.html">Packs</a>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
@@ -388,9 +508,10 @@ footer a { color: var(--coral-light); text-decoration: none; }
   </div>
 </nav>
 
+<main id="main-content">
 <!-- HERO / HOME -->
 <section class="hero active" id="home">
-  <div class="hero-calculator">
+  <div class="hero-calculator" aria-hidden="true">
     <div class="calc-display">0</div>
     <div class="calc-grid">
       <div class="calc-btn fn">C</div>
@@ -434,7 +555,7 @@ footer a { color: var(--coral-light); text-decoration: none; }
     <p>Free. Private. Nobody will know it's there.</p>
   </div>
 
-  <div class="carousel-container">
+  <div class="carousel-container" role="region" aria-roledescription="carousel">
     <div class="carousel">
       <div class="carousel-track" id="survivors-track">
 
@@ -496,9 +617,9 @@ footer a { color: var(--coral-light); text-decoration: none; }
       </div>
     </div>
     <div class="carousel-controls">
-      <button class="carousel-btn" onclick="prevSlide('survivors')">&larr;</button>
+      <button class="carousel-btn" onclick="prevSlide(\'survivors\')" aria-label="Previous slide">&larr;</button>
       <div class="carousel-dots" id="survivors-dots"></div>
-      <button class="carousel-btn" onclick="nextSlide('survivors')">&rarr;</button>
+      <button class="carousel-btn" onclick="nextSlide(\'survivors\')" aria-label="Next slide">&rarr;</button>
     </div>
   </div>
 
@@ -516,7 +637,7 @@ footer a { color: var(--coral-light); text-decoration: none; }
     <p>For lawyers, social workers, police DV units, and support organisations.</p>
   </div>
 
-  <div class="carousel-container">
+  <div class="carousel-container" role="region" aria-roledescription="carousel">
     <div class="carousel">
       <div class="carousel-track" id="professionals-track">
 
@@ -580,9 +701,9 @@ footer a { color: var(--coral-light); text-decoration: none; }
       </div>
     </div>
     <div class="carousel-controls">
-      <button class="carousel-btn" onclick="prevSlide('professionals')">&larr;</button>
+      <button class="carousel-btn" onclick="prevSlide(\'professionals\')" aria-label="Previous slide">&larr;</button>
       <div class="carousel-dots" id="professionals-dots"></div>
-      <button class="carousel-btn" onclick="nextSlide('professionals')">&rarr;</button>
+      <button class="carousel-btn" onclick="nextSlide(\'professionals\')" aria-label="Next slide">&rarr;</button>
     </div>
   </div>
 </div>
@@ -596,7 +717,7 @@ footer a { color: var(--coral-light); text-decoration: none; }
     <p>Your grant accelerates deployment. The platform sustains itself.</p>
   </div>
 
-  <div class="carousel-container">
+  <div class="carousel-container" role="region" aria-roledescription="carousel">
     <div class="carousel">
       <div class="carousel-track" id="funders-track">
 
@@ -652,9 +773,9 @@ footer a { color: var(--coral-light); text-decoration: none; }
       </div>
     </div>
     <div class="carousel-controls">
-      <button class="carousel-btn" onclick="prevSlide('funders')">&larr;</button>
+      <button class="carousel-btn" onclick="prevSlide(\'funders\')" aria-label="Previous slide">&larr;</button>
       <div class="carousel-dots" id="funders-dots"></div>
-      <button class="carousel-btn" onclick="nextSlide('funders')">&rarr;</button>
+      <button class="carousel-btn" onclick="nextSlide(\'funders\')" aria-label="Next slide">&rarr;</button>
     </div>
   </div>
 </div>
@@ -668,7 +789,7 @@ footer a { color: var(--coral-light); text-decoration: none; }
     <p>Built to the standard courts require, designed so anyone can use it.</p>
   </div>
 
-  <div class="carousel-container">
+  <div class="carousel-container" role="region" aria-roledescription="carousel">
     <div class="carousel">
       <div class="carousel-track" id="technology-track">
 
@@ -808,12 +929,14 @@ footer a { color: var(--coral-light); text-decoration: none; }
       </div>
     </div>
     <div class="carousel-controls">
-      <button class="carousel-btn" onclick="prevSlide('technology')">&larr;</button>
+      <button class="carousel-btn" onclick="prevSlide(\'technology\')" aria-label="Previous slide">&larr;</button>
       <div class="carousel-dots" id="technology-dots"></div>
-      <button class="carousel-btn" onclick="nextSlide('technology')">&rarr;</button>
+      <button class="carousel-btn" onclick="nextSlide(\'technology\')" aria-label="Next slide">&rarr;</button>
     </div>
   </div>
 </div>
+
+</main>
 
 <!-- FOOTER - fixed bar at bottom -->
 <footer style="position:fixed;bottom:0;left:0;right:0;z-index:99;background:rgba(30,42,53,0.95);backdrop-filter:blur(12px);color:var(--sage-light);text-align:center;padding:8px 40px;font-size:12px;">
@@ -836,9 +959,12 @@ function initCarousel(name) {
   for (let i = 0; i < count; i++) {
     const dot = document.createElement('button');
     dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Go to slide ${i + 1} of ${count}`);
+    dot.setAttribute('aria-current', i === 0 ? 'true' : 'false');
     dot.onclick = () => goToSlide(name, i);
     dotsContainer.appendChild(dot);
   }
+  if (slides[0]) slides[0].classList.add('slide-active');
 }
 
 function goToSlide(name, index) {
@@ -847,9 +973,17 @@ function goToSlide(name, index) {
   const track = document.getElementById(name + '-track');
   track.style.transform = `translateX(-${index * 100}%)`;
 
+  // Mobile layout shows one slide at a time via display, not transform —
+  // mark the active slide so it's the only one rendered (and announced).
+  Array.from(track.children).forEach((slide, i) => {
+    slide.classList.toggle('slide-active', i === index);
+    slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+  });
+
   const dots = document.getElementById(name + '-dots').children;
   for (let i = 0; i < dots.length; i++) {
     dots[i].className = 'carousel-dot' + (i === index ? ' active' : '');
+    dots[i].setAttribute('aria-current', i === index ? 'true' : 'false');
   }
 }
 
@@ -867,8 +1001,10 @@ function prevSlide(name) {
 function showHome() {
   document.getElementById('home').style.display = 'flex';
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-  document.getElementById('nav-home').classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+  const homeLink = document.getElementById('nav-home');
+  homeLink.classList.add('active');
+  homeLink.setAttribute('aria-current', 'page');
   window.scrollTo(0, 0);
 }
 
@@ -877,15 +1013,35 @@ function showSection(name) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById(name).classList.add('active');
 
-  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => { a.classList.remove('active'); a.removeAttribute('aria-current'); });
   const navLink = document.getElementById('nav-' + name);
-  if (navLink) navLink.classList.add('active');
+  if (navLink) { navLink.classList.add('active'); navLink.setAttribute('aria-current', 'page'); }
 
   window.scrollTo(0, 0);
 
   if (!carousels[name]) initCarousel(name);
   goToSlide(name, 0);
 }
+
+// Mobile nav menu
+function toggleNavMenu() {
+  const toggle = document.getElementById('nav-toggle');
+  const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+  toggle.setAttribute('aria-expanded', String(!isOpen));
+  toggle.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+  document.getElementById('nav-links').classList.toggle('open', !isOpen);
+}
+
+function closeNavMenu() {
+  const toggle = document.getElementById('nav-toggle');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', 'Open menu');
+  document.getElementById('nav-links').classList.remove('open');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeNavMenu();
+});
 
 // Touch/swipe support
 let touchStartX = 0;

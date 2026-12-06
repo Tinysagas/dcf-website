@@ -13,19 +13,30 @@
   --cream: #FBF7F2; --cream-warm: #F5EDE4; --charcoal: #1E2A35; --charcoal-soft: #3A4A5A;
   --sage: #A8C5B8; --sage-light: #D0E0D6;
 }
-body { font-family: 'DM Sans', Arial, sans-serif; color: var(--charcoal); background: var(--cream); line-height: 1.6; -webkit-font-smoothing: antialiased; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+body { font-family: 'DM Sans', Arial, sans-serif; color: var(--charcoal); background: var(--cream); line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
 nav { position: fixed; top:0; left:0; right:0; z-index:100; background: rgba(30,42,53,0.95); backdrop-filter: blur(12px); padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
 .nav-logo { color: var(--cream); font-size: 16px; font-weight: 600; letter-spacing: 0.5px; }
 .nav-logo span { color: var(--coral); }
-.nav-links { display:flex; gap:32px; }
+.nav-links { display:flex; align-items:center; gap:32px; }
 .nav-links a { color: var(--sage-light); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
-.nav-links a:hover { color: var(--cream); }
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--cream); }
 .nav-links a.active { color: var(--coral-light); }
+.nav-toggle { display: none; width: 40px; height: 40px; border: none; background: transparent; cursor: pointer; align-items: center; justify-content: center; }
+.nav-toggle-bars { position: relative; display: block; width: 22px; height: 2px; background: var(--cream); border-radius: 2px; transition: background 0.2s; }
+.nav-toggle-bars::before, .nav-toggle-bars::after { content: ''; position: absolute; left: 0; width: 22px; height: 2px; background: var(--cream); border-radius: 2px; transition: transform 0.2s, top 0.2s; }
+.nav-toggle-bars::before { top: -7px; }
+.nav-toggle-bars::after { top: 7px; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars { background: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { top: 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { top: 0; transform: rotate(-45deg); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--coral-light); outline-offset: 2px; }
+.skip-link { position: absolute; left: 8px; top: -60px; background: var(--cream); color: var(--charcoal); padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; z-index: 1000; transition: top 0.2s; }
+.skip-link:focus { top: 8px; }
 
 .packs-content {
   flex: 1; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  padding: 80px 40px 48px; text-align: center;
+  padding: 100px 40px 64px; text-align: center;
 }
 .packs-content h1 {
   font-family: 'Libre Baskerville', Georgia, serif;
@@ -47,61 +58,90 @@ nav { position: fixed; top:0; left:0; right:0; z-index:100; background: rgba(30,
 .pack-card p { font-size: 13px; color: var(--charcoal-soft); margin: 0; }
 .pack-card .dl { font-size: 12px; color: var(--teal); font-weight: 600; margin-top: 10px; }
 
-@media (max-width: 768px) {
-  nav { padding: 0 20px; }
-  .nav-links { gap: 16px; }
-  .nav-links a { font-size: 13px; }
+@media (max-width: 900px) {
+  nav { padding: 0 16px; }
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: fixed; top: 64px; left: 0; right: 0;
+    flex-direction: column; align-items: flex-start; gap: 0;
+    background: rgba(30,42,53,0.98); backdrop-filter: blur(12px);
+    max-height: calc(100dvh - 64px); overflow-y: auto;
+    transform: translateY(-8px); opacity: 0; pointer-events: none; visibility: hidden;
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+  .nav-links.open { opacity: 1; transform: translateY(0); pointer-events: auto; visibility: visible; }
+  .nav-links a { width: 100%; padding: 14px 20px; font-size: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .packs-content { padding: 90px 20px 48px; }
   .pack-grid { flex-direction: column; align-items: center; }
-  .pack-card { max-width: 280px; }
+  .pack-card { max-width: 280px; width: 100%; }
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <nav>
   <a href="index.html" style="text-decoration:none;"><div class="nav-logo">Digital Compass <span>Foundation</span></div></a>
-  <div class="nav-links">
+  <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" onclick="toggleNavMenu()">
+    <span class="nav-toggle-bars" aria-hidden="true"></span>
+  </button>
+  <div class="nav-links" id="nav-links">
     <a href="index.html">Home</a>
-    <a href="packs.html" class="active">Packs</a>
+    <a href="packs.html" class="active" aria-current="page">Packs</a>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="mailto:hello@digitalcompassfoundation.org">Contact</a>
   </div>
 </nav>
 
-<div class="packs-content">
+<main id="main-content" class="packs-content">
   <h1>Information Packs</h1>
   <p>Download the pack for your audience. Each tells the same story in the language the reader thinks in.</p>
 
   <div class="pack-grid">
     <a href="packs/pack-survivors.pdf" target="_blank" class="pack-card">
-      <div class="pack-icon">&#128156;</div>
+      <div class="pack-icon" aria-hidden="true">&#128156;</div>
       <h3>For You</h3>
       <p>If you or someone you know needs help. No jargon. Plain language.</p>
-      <div class="dl">Download PDF &rarr;</div>
+      <div class="dl">Download PDF (opens in new tab) &rarr;</div>
     </a>
     <a href="packs/pack-professionals.pdf" target="_blank" class="pack-card">
-      <div class="pack-icon">&#9878;</div>
+      <div class="pack-icon" aria-hidden="true">&#9878;</div>
       <h3>For Professionals</h3>
       <p>Lawyers, social workers, police DV units. Evidence standards and pricing.</p>
-      <div class="dl">Download PDF &rarr;</div>
+      <div class="dl">Download PDF (opens in new tab) &rarr;</div>
     </a>
     <a href="packs/pack-funders.pdf" target="_blank" class="pack-card">
-      <div class="pack-icon">&#127793;</div>
+      <div class="pack-icon" aria-hidden="true">&#127793;</div>
       <h3>For Funders</h3>
       <p>Foundations, government, CSR teams. Impact model and sustainability.</p>
-      <div class="dl">Download PDF &rarr;</div>
+      <div class="dl">Download PDF (opens in new tab) &rarr;</div>
     </a>
     <a href="packs/pack-technical.pdf" target="_blank" class="pack-card">
-      <div class="pack-icon">&#128272;</div>
+      <div class="pack-icon" aria-hidden="true">&#128272;</div>
       <h3>Technical</h3>
       <p>Architecture, encryption, evidence pipeline. For tech partners and auditors.</p>
-      <div class="dl">Download PDF &rarr;</div>
+      <div class="dl">Download PDF (opens in new tab) &rarr;</div>
     </a>
   </div>
-</div>
+</main>
 
 <footer style="background:rgba(30,42,53,0.95);backdrop-filter:blur(12px);color:var(--sage-light);text-align:center;padding:8px 40px;font-size:12px;flex-shrink:0;">
   Digital Compass Foundation &mdash; UK CIO &amp; Australian charity registrations pending &bull; <a href="mailto:hello@digitalcompassfoundation.org" style="color:var(--coral-light);text-decoration:none;">hello@digitalcompassfoundation.org</a>
 </footer>
+<script>
+function toggleNavMenu() {
+  const toggle = document.getElementById('nav-toggle');
+  const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+  toggle.setAttribute('aria-expanded', String(!isOpen));
+  toggle.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+  document.getElementById('nav-links').classList.toggle('open', !isOpen);
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('nav-toggle').setAttribute('aria-expanded', 'false');
+    document.getElementById('nav-links').classList.remove('open');
+  }
+});
+</script>
 </body>
 </html>
