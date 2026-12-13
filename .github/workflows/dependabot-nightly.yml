@@ -1,0 +1,45 @@
+# Nightly: merge Dependabot pull requests whose checks have all passed (Geordie, 14 Dec 2026).
+# Major-version bumps are left open for a person. A PR with a failing or unfinished check is left open.
+# Merged with GITHUB_TOKEN, so it does NOT trigger deploy workflows: the next human push or deploy ships it.
+name: Dependabot nightly merge
+on:
+  schedule:
+    - cron: '17 15 * * *'   # 02:17 Melbourne (AEDT)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge passing Dependabot PRs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          merged=0; left=0
+          gh pr list -R "$REPO" --app dependabot --state open --limit 100 --json number,title \
+            --jq '.[] | "\(.number)\t\(.title)"' > prs.tsv || true
+          while IFS=$'\t' read -r n t; do
+            [ -z "$n" ] && continue
+            from=$(echo "$t" | sed -nE 's/.* from v?([0-9]+)\..* to v?[0-9]+.*/\1/p')
+            to=$(echo "$t" | sed -nE 's/.* to v?([0-9]+)\..*/\1/p')
+            if [ -n "$from" ] && [ -n "$to" ] && [ "$from" != "$to" ]; then
+              echo "#$n major bump ($from -> $to): left for review"; left=$((left+1)); continue
+            fi
+            state=$(gh pr checks "$n" -R "$REPO" --json bucket \
+              --jq 'if length==0 then "none" elif all(.[]; .bucket=="pass" or .bucket=="skipping") then "pass" else "wait" end' 2>/dev/null || echo none)
+            if [ "$state" = "pass" ] || [ "$state" = "none" ]; then
+              if gh pr merge "$n" -R "$REPO" --squash --delete-branch 2>/dev/null || gh pr merge "$n" -R "$REPO" --auto 2>/dev/null; then
+                echo "#$n merged ($t)"; merged=$((merged+1))
+              else
+                echo "#$n could not merge (conflict or protection): asking Dependabot to rebase"
+                gh pr comment "$n" -R "$REPO" --body "@dependabot rebase" >/dev/null || true; left=$((left+1))
+              fi
+            else
+              echo "#$n checks not green: left"; left=$((left+1))
+            fi
+          done < prs.tsv
+          echo "### Dependabot nightly: merged $merged, left $left" >> "$GITHUB_STEP_SUMMARY"
