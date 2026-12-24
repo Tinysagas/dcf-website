@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Me, Myself &amp; I (MMI) — Interactive App Walkthrough · Digital Compass Foundation</title>
-<meta name="description" content="Try the interactive Me, Myself &amp; I (MMI) mobile app prototype: Calc+ disguise, private vault, guided non-coached capture, digital wax seal, and quiet support desk replies.">
+<meta name="description" content="Explore real Me, Myself &amp; I (MMI) mobile app screens: Calc+ disguise, private onboarding, three-tab vault home, safety-gated capture, incident summary sealing, and encrypted sharing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,14 +12,11 @@
 :root {
   --navy: #1A2332;
   --charcoal: #243040;
-  --surface-elevated: #2D3B4E;
   --teal: #2A7D6E;
   --teal-light: #3DA18E;
-  --teal-dark: #1E5D51;
   --sand: #F5F0E8;
   --sand-deep: #EBE4D8;
   --terracotta: #C4725A;
-  --terracotta-dark: #A55842;
   --sage: #8FA89A;
   --ink: #1A2332;
   --ink-muted: #4A5568;
@@ -28,8 +25,8 @@
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 22px;
-  --shadow-phone: 0 24px 60px rgba(26, 35, 50, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
-  --shadow-card: 0 10px 30px rgba(26, 35, 50, 0.07);
+  --shadow-phone: 0 22px 54px rgba(26, 35, 50, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.09) inset;
+  --shadow-card: 0 10px 28px rgba(26, 35, 50, 0.08);
 }
 
 *, *::before, *::after {
@@ -42,27 +39,12 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background: var(--sand);
   color: var(--ink);
-  line-height: 1.6;
-  min-height: 100vh;
+  line-height: 1.5;
+  height: 100vh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
-}
-
-.skip-link {
-  position: absolute;
-  top: -100px;
-  left: 16px;
-  background: var(--navy);
-  color: var(--sand);
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  z-index: 1000;
-  text-decoration: none;
-}
-.skip-link:focus {
-  top: 12px;
 }
 
 :focus-visible {
@@ -75,48 +57,40 @@ body {
   background: var(--navy);
   color: var(--sand);
   border-bottom: 1px solid var(--border-dark);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  flex-shrink: 0;
 }
 
 .header-inner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 10px 20px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .back-link {
   color: var(--sand);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.08);
   transition: background 0.18s ease;
 }
-.back-link:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
+.back-link:hover { background: rgba(255, 255, 255, 0.16); }
 
 .brand-pill {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--sage);
   letter-spacing: 0.02em;
@@ -126,15 +100,14 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
 .switcher-link {
   color: var(--sand);
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 500;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   transition: background 0.18s ease, border-color 0.18s ease;
@@ -150,43 +123,18 @@ body {
   font-weight: 600;
 }
 
-/* Main Workspace */
+/* Main 1-page above-the-fold workspace */
 .main-wrap {
   max-width: 1180px;
   width: 100%;
   margin: 0 auto;
-  padding: 28px 20px 48px;
+  padding: 16px 20px 18px;
   flex: 1;
-}
-
-.intro-bar {
-  margin-bottom: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.intro-bar h1 {
-  font-family: 'Source Serif 4', Georgia, serif;
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
-  color: var(--navy);
-  line-height: 1.2;
-}
-
-.intro-bar p {
-  color: var(--ink-muted);
-  font-size: 0.98rem;
-  max-width: 640px;
-  margin-top: 4px;
-}
-
-.prototype-grid {
+  min-height: 0;
   display: grid;
-  grid-template-columns: 360px 1fr;
-  gap: 32px;
-  align-items: start;
+  grid-template-columns: minmax(270px, 330px) 1fr;
+  gap: 28px;
+  align-items: center;
 }
 
 /* Phone Stage */
@@ -194,1544 +142,536 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  position: sticky;
-  top: 82px;
+  justify-content: center;
+  height: 100%;
+  min-height: 0;
 }
 
 .phone-bezel {
-  width: 344px;
-  padding: 12px;
-  border-radius: 42px;
-  background: linear-gradient(145deg, #2B384A 0%, #111824 100%);
+  position: relative;
+  height: min(calc(100vh - 118px), 680px);
+  aspect-ratio: 390 / 844;
+  max-width: 100%;
+  background: #111824;
+  border-radius: 36px;
+  padding: 10px;
   box-shadow: var(--shadow-phone);
-  position: relative;
+  border: 2px solid #2C3A4E;
 }
 
-.phone-viewport {
-  width: 320px;
-  height: 640px;
-  border-radius: 32px;
-  background: var(--navy);
-  color: var(--sand);
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 27px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #161E2B;
 }
 
-/* Status Bar */
-.status-bar {
-  height: 32px;
-  padding: 0 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--sand);
-  background: rgba(0, 0, 0, 0.22);
-  flex-shrink: 0;
-  position: relative;
+.phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.status-notch {
-  width: 76px;
-  height: 16px;
-  background: #0D131D;
-  border-radius: 0 0 12px 12px;
+/* Clickable Hotspots */
+.hotspot-layer {
   position: absolute;
-  top: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  pointer-events: auto;
+  border: 2px solid rgba(61, 161, 142, 0.92);
+  background: rgba(61, 161, 142, 0.14);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  animation: pulseRing 2.2s infinite;
+}
+
+.hotspot:hover {
+  background: rgba(61, 161, 142, 0.28);
+  transform: scale(1.015);
+}
+
+.hotspot.hotspot-exit {
+  border-color: rgba(196, 114, 90, 0.9);
+  background: rgba(196, 114, 90, 0.14);
+  border-radius: 999px;
+  animation: none;
+}
+.hotspot.hotspot-exit:hover {
+  background: rgba(196, 114, 90, 0.3);
+}
+
+.hotspot-badge {
+  position: absolute;
+  bottom: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
-}
-
-.status-icons {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  white-space: nowrap;
+  background: var(--navy);
+  color: #FFFFFF;
   font-size: 0.7rem;
-  color: var(--sage);
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(61, 161, 142, 0.6);
+  pointer-events: none;
 }
 
-/* Screen Container */
-.phone-screen {
-  flex: 1;
-  display: none;
-  flex-direction: column;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--surface-elevated) transparent;
-}
-.phone-screen.active {
-  display: flex;
-  animation: screenFade 0.22s ease;
+.hotspot.hotspot-exit .hotspot-badge {
+  top: calc(100% + 5px);
+  bottom: auto;
+  left: auto;
+  right: 0;
+  transform: none;
+  border-color: rgba(196, 114, 90, 0.7);
 }
 
-@keyframes screenFade {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.home-indicator {
-  height: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.2);
-  flex-shrink: 0;
-}
-.home-indicator span {
-  width: 108px;
-  height: 4px;
-  border-radius: 99px;
-  background: rgba(245, 240, 232, 0.35);
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(61, 161, 142, 0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(61, 161, 142, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(61, 161, 142, 0); }
 }
 
 .phone-caption {
-  margin-top: 12px;
-  font-size: 0.82rem;
+  margin-top: 8px;
+  font-size: 0.76rem;
   color: var(--ink-muted);
   text-align: center;
 }
 
-/* App Common UI */
-.app-topbar {
-  padding: 10px 14px;
-  background: var(--charcoal);
-  border-bottom: 1px solid var(--border-dark);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.app-title {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--sand);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.app-btn-sm {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--sand);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
-  padding: 5px 9px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.15s ease, transform 0.1s ease;
-}
-.app-btn-sm:hover {
-  background: rgba(255, 255, 255, 0.16);
-}
-.app-btn-sm:active {
-  transform: scale(0.97);
-}
-.app-btn-danger {
-  background: rgba(196, 114, 90, 0.22);
-  border-color: var(--terracotta);
-  color: #FFDCD2;
-}
-.app-btn-danger:hover {
-  background: var(--terracotta);
-  color: #FFFFFF;
-}
-
-.screen-body {
-  padding: 14px;
+/* Right Guide Panel */
+.guide-panel {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  flex: 1;
+  gap: 14px;
+  min-height: 0;
 }
 
-/* STEP 1: Calc+ */
-.calc-wrap {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: #151D29;
-  padding: 10px 12px 12px;
-}
-
-.calc-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-
-.calc-brand {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--sage);
-  letter-spacing: 0.04em;
-}
-
-.calc-display {
-  background: #101722;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 14px 14px 10px;
-  text-align: right;
-  margin-bottom: 10px;
-  min-height: 86px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-.calc-expr {
-  font-size: 0.78rem;
-  color: var(--sage);
-  min-height: 18px;
-  word-break: break-all;
-}
-
-.calc-val {
-  font-size: 2rem;
-  font-weight: 600;
-  color: var(--sand);
+.intro-compact h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  color: var(--navy);
   line-height: 1.15;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
-.calc-shortcut {
-  width: 100%;
-  background: rgba(42, 125, 110, 0.22);
-  border: 1px dashed var(--teal-light);
-  color: #DDF5EF;
-  border-radius: 10px;
-  padding: 8px 10px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-bottom: 10px;
-  font-family: inherit;
-  transition: background 0.15s ease;
-  text-align: center;
-}
-.calc-shortcut:hover {
-  background: rgba(42, 125, 110, 0.38);
-}
-
-.calc-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  flex: 1;
-}
-
-.calc-key {
-  border: none;
-  border-radius: 12px;
-  background: var(--charcoal);
-  color: var(--sand);
-  font-size: 1.1rem;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.12s ease, transform 0.08s ease;
-  min-height: 48px;
-}
-.calc-key:hover {
-  background: var(--surface-elevated);
-}
-.calc-key:active {
-  transform: scale(0.95);
-}
-.calc-key.op {
-  background: rgba(42, 125, 110, 0.28);
-  color: #BCEEE3;
-}
-.calc-key.op:hover {
-  background: rgba(42, 125, 110, 0.45);
-}
-.calc-key.eq {
-  background: var(--teal);
-  color: #FFFFFF;
-}
-.calc-key.eq:hover {
-  background: var(--teal-light);
-}
-.calc-key.fn {
-  background: rgba(196, 114, 90, 0.22);
-  color: #FFDCD2;
-}
-.calc-key.zero {
-  grid-column: span 2;
-}
-
-/* STEP 2: Vault Home */
-.calm-banner {
-  background: linear-gradient(135deg, rgba(42, 125, 110, 0.25), rgba(36, 48, 64, 0.9));
-  border: 1px solid rgba(61, 161, 142, 0.35);
-  border-radius: 14px;
-  padding: 12px;
-}
-.calm-banner h3 {
+.intro-compact p {
+  color: var(--ink-muted);
   font-size: 0.92rem;
-  color: var(--sand);
-  margin-bottom: 2px;
-}
-.calm-banner p {
-  font-size: 0.76rem;
-  color: var(--sage);
-}
-
-.vault-cta {
-  width: 100%;
-  background: var(--teal);
-  color: #FFFFFF;
-  border: none;
-  border-radius: 14px;
-  padding: 14px;
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  transition: background 0.16s ease, transform 0.1s ease;
-}
-.vault-cta:hover {
-  background: var(--teal-light);
-}
-.vault-cta:active {
-  transform: scale(0.98);
-}
-.vault-cta strong {
-  display: block;
-  font-size: 0.92rem;
-}
-.vault-cta span {
-  font-size: 0.75rem;
-  opacity: 0.92;
-}
-
-.vault-tile-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.vault-tile {
-  background: var(--charcoal);
-  border: 1px solid var(--border-dark);
-  border-radius: 14px;
-  padding: 12px;
-  text-align: left;
-  color: var(--sand);
-  cursor: pointer;
-  font-family: inherit;
-  transition: border-color 0.16s ease, background 0.16s ease;
-  position: relative;
-}
-.vault-tile:hover {
-  border-color: var(--teal-light);
-  background: var(--surface-elevated);
-}
-.vault-tile .tile-icon {
-  font-size: 1.15rem;
-  margin-bottom: 6px;
-  display: block;
-}
-.vault-tile strong {
-  display: block;
-  font-size: 0.82rem;
-  margin-bottom: 2px;
-}
-.vault-tile span {
-  font-size: 0.72rem;
-  color: var(--sage);
-}
-
-.badge-pill {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 99px;
-  font-size: 0.66rem;
-  font-weight: 700;
-  background: var(--terracotta);
-  color: #FFFFFF;
-  position: absolute;
-  top: 10px;
-  right: 10px;
-}
-
-.recent-card {
-  background: var(--charcoal);
-  border: 1px solid var(--border-dark);
-  border-radius: 12px;
-  padding: 11px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  cursor: pointer;
-  color: var(--sand);
-  font-family: inherit;
-  text-align: left;
-  width: 100%;
-}
-.recent-card:hover {
-  border-color: var(--teal-light);
-}
-.recent-card strong {
-  display: block;
-  font-size: 0.8rem;
-}
-.recent-card span {
-  font-size: 0.71rem;
-  color: var(--sage);
-}
-
-/* STEP 3: Guided Capture */
-.chat-feed {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  flex: 1;
-}
-
-.bubble {
-  max-width: 88%;
-  padding: 10px 12px;
-  border-radius: 14px;
-  font-size: 0.8rem;
-  line-height: 1.45;
-}
-.bubble.app {
-  background: var(--charcoal);
-  border: 1px solid var(--border-dark);
-  color: var(--sand);
-  align-self: flex-start;
-  border-bottom-left-radius: 4px;
-}
-.bubble.user {
-  background: var(--teal-dark);
-  border: 1px solid rgba(61, 161, 142, 0.45);
-  color: #FFFFFF;
-  align-self: flex-end;
-  border-bottom-right-radius: 4px;
-}
-.bubble-meta {
-  display: block;
-  font-size: 0.65rem;
-  color: var(--sage);
   margin-top: 4px;
 }
-.bubble.user .bubble-meta {
-  color: #CBEFE7;
-}
 
-.capture-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid var(--border-dark);
-}
-
-.capture-btn {
-  background: var(--charcoal);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--sand);
-  border-radius: 10px;
-  padding: 8px 4px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-.capture-btn:hover {
-  background: var(--surface-elevated);
-  border-color: var(--teal-light);
-}
-
-.primary-action-btn {
-  width: 100%;
-  background: var(--teal);
-  color: #FFFFFF;
-  border: none;
-  border-radius: 12px;
-  padding: 11px 14px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.15s ease;
-}
-.primary-action-btn:hover {
-  background: var(--teal-light);
-}
-
-/* STEP 4: Sealed Evidence */
-.seal-card {
-  background: var(--charcoal);
-  border: 1px solid rgba(61, 161, 142, 0.4);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.wax-seal-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.wax-seal-emblem {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #D9866E, var(--terracotta) 65%, #8F4733 100%);
-  border: 2px dashed rgba(245, 240, 232, 0.65);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.72rem;
-  color: #FFFFFF;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-}
-
-.seal-meta-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.seal-meta-list li {
-  background: rgba(26, 35, 50, 0.65);
-  border: 1px solid var(--border-dark);
-  border-radius: 10px;
-  padding: 8px 10px;
-  font-size: 0.74rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.seal-tag {
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 99px;
-  background: rgba(61, 161, 142, 0.22);
-  color: #AEECE0;
-}
-
-.verify-box {
-  background: rgba(42, 125, 110, 0.16);
-  border: 1px solid var(--teal-light);
-  border-radius: 10px;
-  padding: 9px 10px;
-  font-size: 0.74rem;
-  color: #DDF5EF;
-}
-
-/* STEP 5: Share on Your Terms */
-.share-option {
-  width: 100%;
-  background: var(--charcoal);
-  border: 1px solid var(--border-dark);
-  border-radius: 13px;
-  padding: 11px 12px;
-  text-align: left;
-  color: var(--sand);
-  cursor: pointer;
-  font-family: inherit;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-.share-option:hover, .share-option.selected {
-  border-color: var(--teal-light);
-  background: var(--surface-elevated);
-}
-.share-option strong {
-  display: block;
-  font-size: 0.82rem;
-  margin-bottom: 2px;
-}
-.share-option span {
-  font-size: 0.72rem;
-  color: var(--sage);
-}
-
-.share-preview {
-  background: #131B27;
-  border: 1px solid rgba(61, 161, 142, 0.4);
-  border-radius: 12px;
-  padding: 11px;
-  font-size: 0.75rem;
-  color: var(--sand);
-}
-
-.key-words {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-top: 8px;
-}
-.key-words span {
-  background: var(--charcoal);
-  border: 1px solid var(--border-dark);
-  padding: 3px 7px;
-  border-radius: 6px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: #BCEEE3;
-}
-
-/* STEP 6: Quiet Support Desk Replies */
-.desk-header-pill {
-  background: rgba(42, 125, 110, 0.2);
-  border: 1px solid rgba(61, 161, 142, 0.35);
-  border-radius: 10px;
-  padding: 7px 10px;
-  font-size: 0.72rem;
-  color: #DDF5EF;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.quick-replies {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: auto;
-}
-.quick-reply-btn {
-  background: var(--charcoal);
-  border: 1px solid rgba(61, 161, 142, 0.45);
-  color: var(--sand);
-  border-radius: 10px;
-  padding: 8px 10px;
-  font-size: 0.74rem;
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-}
-.quick-reply-btn:hover {
-  background: var(--teal-dark);
-}
-
-/* Right Side: Guided Walkthrough Panel */
-.guide-panel {
+.step-card {
   background: #FFFFFF;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
-  padding: 26px;
+  padding: 20px 22px;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
-.step-meta-bar {
+.step-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.step-counter {
-  font-size: 0.82rem;
+.step-kicker {
+  font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--teal-dark);
-  background: rgba(42, 125, 110, 0.12);
-  padding: 4px 10px;
-  border-radius: 99px;
+  letter-spacing: 0.08em;
+  color: var(--teal);
 }
 
-.step-nav-btns {
+.source-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--sand);
+  border: 1px solid var(--border-light);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.step-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.38rem;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.step-desc {
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.try-callout {
+  background: #EDF6F4;
+  border-left: 3px solid var(--teal);
+  padding: 10px 13px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.86rem;
+  color: var(--navy);
+}
+.try-callout strong { color: var(--teal); }
+
+/* 6-Step Selector List */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.step-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--sand);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 500;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.step-pill:hover {
+  border-color: var(--teal-light);
+  background: #EFE9DE;
+}
+
+.step-pill.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: rgba(26, 35, 50, 0.1);
+  color: var(--navy);
+}
+
+.step-pill.active .step-num {
+  background: var(--teal-light);
+  color: #FFFFFF;
+}
+
+/* Controls */
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.btn-group {
   display: flex;
   gap: 8px;
 }
 
-.nav-btn {
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
-  font-size: 0.88rem;
-  font-weight: 600;
+.btn {
   font-family: inherit;
-  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-light);
-  background: var(--sand);
+  background: #FFFFFF;
   color: var(--navy);
-  transition: background 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
 }
-.nav-btn:hover:not(:disabled) {
-  background: var(--sand-deep);
+.btn:hover:not(:disabled) {
+  background: var(--sand);
   border-color: var(--navy);
 }
-.nav-btn.primary {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #FFFFFF;
-}
-.nav-btn.primary:hover:not(:disabled) {
-  background: var(--teal-dark);
-}
-.nav-btn:disabled {
+.btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-.guide-active-card h2 {
-  font-family: 'Source Serif 4', Georgia, serif;
-  font-size: 1.55rem;
-  color: var(--navy);
-  margin-bottom: 8px;
-}
-
-.guide-active-card p {
-  color: var(--ink-muted);
-  font-size: 0.98rem;
-}
-
-.try-callout {
-  margin-top: 14px;
-  background: var(--sand);
-  border-left: 4px solid var(--terracotta);
-  border-radius: 0 12px 12px 0;
-  padding: 12px 14px;
-  font-size: 0.9rem;
-  color: var(--navy);
-}
-.try-callout strong {
-  color: var(--terracotta-dark);
-}
-
-/* Step List */
-.step-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border-top: 1px solid var(--border-light);
-  padding-top: 18px;
-}
-
-.step-item-btn {
-  width: 100%;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  text-align: left;
-  padding: 11px 14px;
-  border-radius: 12px;
-  border: 1px solid transparent;
-  background: transparent;
-  cursor: pointer;
-  font-family: inherit;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-.step-item-btn:hover {
-  background: var(--sand);
-}
-.step-item-btn.active {
-  background: rgba(42, 125, 110, 0.1);
-  border-color: var(--teal);
-}
-
-.step-num {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--sand-deep);
-  color: var(--navy);
-  font-size: 0.8rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-.step-item-btn.active .step-num {
+.btn-primary {
   background: var(--teal);
+  border-color: var(--teal);
   color: #FFFFFF;
 }
-
-.step-item-text strong {
-  display: block;
-  font-size: 0.92rem;
-  color: var(--navy);
+.btn-primary:hover:not(:disabled) {
+  background: #21665A;
+  border-color: #21665A;
 }
-.step-item-text span {
-  font-size: 0.82rem;
+
+.kbd-hint {
+  font-size: 0.76rem;
   color: var(--ink-muted);
 }
 
-/* Toast inside phone */
-.phone-toast {
-  position: absolute;
-  bottom: 26px;
-  left: 14px;
-  right: 14px;
-  background: var(--teal-dark);
-  color: #FFFFFF;
-  border: 1px solid var(--teal-light);
-  border-radius: 10px;
-  padding: 8px 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  z-index: 20;
-}
-.phone-toast.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Desktop: 1-page above-the-fold layout */
-@media (min-width: 961px) {
-  html, body {
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .site-header {
-    flex-shrink: 0;
-  }
-  .header-inner {
-    height: 52px;
-    padding: 0 20px;
-    flex-wrap: nowrap;
+/* Responsive mobile fallback */
+@media (max-width: 860px) {
+  body {
+    height: auto;
+    overflow: auto;
   }
   .main-wrap {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0.75rem 1.5rem;
-    overflow: hidden;
-  }
-  .intro-bar {
-    margin-bottom: 10px;
-    flex-shrink: 0;
-  }
-  .intro-bar h1 {
-    font-size: 1.4rem;
-    line-height: 1.15;
-  }
-  .intro-bar p {
-    font-size: 0.84rem;
-    margin-top: 2px;
-    line-height: 1.35;
-    max-width: 780px;
-  }
-  .prototype-grid {
-    flex: 1;
-    min-height: 0;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 1.5rem;
-  }
-  .phone-stage {
-    position: static;
-    height: 100%;
-    justify-content: center;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 16px 16px 32px;
   }
   .phone-bezel {
-    width: auto;
-    padding: 10px;
-    border-radius: 36px;
+    height: 540px;
   }
-  .phone-viewport {
-    width: 300px;
-    height: min(560px, calc(100vh - 155px));
-    border-radius: 26px;
-  }
-  .phone-caption {
-    margin-top: 6px;
-    font-size: 0.75rem;
-  }
-  .guide-panel {
-    padding: 16px 20px;
-    gap: 10px;
-    max-height: calc(100vh - 135px);
-    overflow-y: auto;
-  }
-  .step-meta-bar {
-    gap: 8px;
-  }
-  .nav-btn {
-    padding: 6px 12px;
-    font-size: 0.82rem;
-  }
-  .guide-active-card h2 {
-    font-size: 1.25rem;
-    margin-bottom: 4px;
-  }
-  .guide-active-card p {
-    font-size: 0.86rem;
-    line-height: 1.45;
-  }
-  .try-callout {
-    margin-top: 8px;
-    padding: 8px 12px;
-    font-size: 0.82rem;
-    line-height: 1.4;
-  }
-  .step-list {
-    gap: 4px;
-    padding-top: 10px;
-  }
-  .step-item-btn {
-    padding: 6px 10px;
-    gap: 10px;
-    align-items: center;
-  }
-  .step-num {
-    width: 22px;
-    height: 22px;
-    font-size: 0.72rem;
-    margin-top: 0;
-  }
-  .step-item-text strong {
-    font-size: 0.84rem;
-    line-height: 1.2;
-  }
-  .step-item-text span {
-    font-size: 0.75rem;
-    line-height: 1.25;
-  }
-}
-
-/* Responsive */
-@media (max-width: 960px) {
-  html, body {
-    height: auto;
-    overflow: visible;
-  }
-  .prototype-grid {
+  .steps-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .phone-stage {
-    position: static;
-  }
-  .guide-panel {
-    padding: 20px;
   }
 }
 </style>
 </head>
 <body>
-<a href="#main-content" class="skip-link">Skip to interactive prototype</a>
 
 <header class="site-header">
   <div class="header-inner">
     <div class="header-left">
-      <a class="back-link" href="../index.html#mmi">&larr; Back to DCF Home</a>
-      <span class="brand-pill">Interactive App Walkthrough</span>
+      <a class="back-link" href="../index.html">&larr; Back to DCF</a>
+      <span class="brand-pill">Digital Compass Foundation &middot; App Walkthrough</span>
     </div>
-    <nav class="switcher-nav" aria-label="Prototype switcher">
-      <a class="switcher-link active" href="mmi.html" aria-current="page">MMI Prototype</a>
-      <a class="switcher-link" href="openwitness.html">OpenWitness Prototype</a>
-      <a class="switcher-link" href="desk.html">Desk Console Prototype</a>
+    <nav class="switcher-nav" aria-label="Walkthrough switcher">
+      <a class="switcher-link active" href="mmi.html" aria-current="page">Me, Myself &amp; I</a>
+      <a class="switcher-link" href="openwitness.html">OpenWitness</a>
+      <a class="switcher-link" href="desk.html">The Desk</a>
     </nav>
   </div>
 </header>
 
-<main id="main-content" class="main-wrap">
-  <div class="intro-bar">
-    <div>
-      <h1>Me, Myself &amp; I (MMI) — Interactive Walkthrough</h1>
-      <p>Click directly on the phone screen or follow the 6 plain-English steps to see how MMI keeps domestic abuse evidence hidden, calm, tamper-proof, and under the survivor's control.</p>
+<main class="main-wrap">
+  <section class="phone-stage" aria-label="Interactive MMI phone screen">
+    <div class="phone-bezel">
+      <div class="phone-screen">
+        <img id="screen-img" src="screens/mmi-01-calc.png" alt="Me, Myself &amp; I Calc+ disguise screen">
+        <div id="hotspot-layer" class="hotspot-layer"></div>
+      </div>
     </div>
-  </div>
+    <p id="phone-caption" class="phone-caption">Tap the highlighted area on the phone or use the step controls.</p>
+  </section>
 
-  <div class="prototype-grid">
-    <!-- Left: Interactive Smartphone Frame -->
-    <section class="phone-stage" aria-label="Interactive MMI smartphone prototype">
-      <div class="phone-bezel">
-        <div class="phone-viewport" role="region" aria-label="Phone screen">
-          <div class="status-bar">
-            <span>9:41</span>
-            <div class="status-notch" aria-hidden="true"></div>
-            <div class="status-icons">
-              <span>5G</span>
-              <span>94%</span>
-            </div>
-          </div>
+  <section class="guide-panel" aria-label="Walkthrough guide">
+    <div class="intro-compact">
+      <h1>Me, Myself &amp; I (MMI)</h1>
+      <p>Real Flutter app screens &mdash; from the working Calc+ disguise to encrypted vault sealing and sharing.</p>
+    </div>
 
-          <!-- SCREEN 1: Calc+ Disguise -->
-          <div id="screen-1" class="phone-screen active" aria-label="Calc+ calculator disguise">
-            <div class="calc-wrap">
-              <div class="calc-header">
-                <span class="calc-brand">Calc+</span>
-                <span style="font-size:0.7rem;color:#8FA89A;">Standard</span>
-              </div>
-              <div class="calc-display" aria-live="polite">
-                <div id="calc-expr" class="calc-expr"></div>
-                <div id="calc-val" class="calc-val">0</div>
-              </div>
-              <button type="button" class="calc-shortcut" id="btn-unlock-shortcut">
-                Unlock Vault Shortcut (or tap 2 4 6 8 =)
-              </button>
-              <div class="calc-grid" role="group" aria-label="Calculator keypad">
-                <button type="button" class="calc-key fn" data-calc="C">C</button>
-                <button type="button" class="calc-key fn" data-calc="BS">&larr;</button>
-                <button type="button" class="calc-key op" data-calc="/">÷</button>
-                <button type="button" class="calc-key op" data-calc="*">×</button>
-
-                <button type="button" class="calc-key" data-calc="7">7</button>
-                <button type="button" class="calc-key" data-calc="8">8</button>
-                <button type="button" class="calc-key" data-calc="9">9</button>
-                <button type="button" class="calc-key op" data-calc="-">−</button>
-
-                <button type="button" class="calc-key" data-calc="4">4</button>
-                <button type="button" class="calc-key" data-calc="5">5</button>
-                <button type="button" class="calc-key" data-calc="6">6</button>
-                <button type="button" class="calc-key op" data-calc="+">+</button>
-
-                <button type="button" class="calc-key" data-calc="1">1</button>
-                <button type="button" class="calc-key" data-calc="2">2</button>
-                <button type="button" class="calc-key" data-calc="3">3</button>
-                <button type="button" class="calc-key eq" data-calc="=">=</button>
-
-                <button type="button" class="calc-key zero" data-calc="0">0</button>
-                <button type="button" class="calc-key" data-calc=".">.</button>
-                <button type="button" class="calc-key op" data-calc="%" aria-label="Percent">%</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- SCREEN 2: Private Vault Home -->
-          <div id="screen-2" class="phone-screen" aria-label="Private Vault Home">
-            <div class="app-topbar">
-              <div class="app-title">Private Vault</div>
-              <button type="button" class="app-btn-sm app-btn-danger" data-goto="1">Quick Lock</button>
-            </div>
-            <div class="screen-body">
-              <div class="calm-banner">
-                <h3>You are in a private space</h3>
-                <p>Encrypted on this device. Nothing is backed up to iCloud or Google.</p>
-              </div>
-
-              <button type="button" class="vault-cta" data-goto="3">
-                <div>
-                  <strong>+ Quick Capture</strong>
-                  <span>Voice, text, or photo &mdash; at your own pace</span>
-                </div>
-                <span aria-hidden="true" style="font-size:1.2rem;">&rarr;</span>
-              </button>
-
-              <div class="vault-tile-grid">
-                <button type="button" class="vault-tile" data-goto="4">
-                  <span class="tile-icon" aria-hidden="true">&#128274;</span>
-                  <strong>Incidents (3)</strong>
-                  <span>Sealed &amp; verified</span>
-                </button>
-                <button type="button" class="vault-tile" data-goto="6">
-                  <span class="badge-pill">1 new</span>
-                  <span class="tile-icon" aria-hidden="true">&#128172;</span>
-                  <strong>Support Desk</strong>
-                  <span>Quiet replies</span>
-                </button>
-                <button type="button" class="vault-tile" data-goto="5">
-                  <span class="tile-icon" aria-hidden="true">&#128228;</span>
-                  <strong>Share Pack</strong>
-                  <span>On your terms</span>
-                </button>
-                <button type="button" class="vault-tile" data-goto="1">
-                  <span class="tile-icon" aria-hidden="true">&#128290;</span>
-                  <strong>Exit to Calc+</strong>
-                  <span>Instant disguise</span>
-                </button>
-              </div>
-
-              <button type="button" class="recent-card" data-goto="4">
-                <div>
-                  <strong>Incident #14 &middot; Thu 19 Feb</strong>
-                  <span>Digital Wax Seal &middot; Non-coached log</span>
-                </div>
-                <span style="color:#3DA18E;font-weight:700;font-size:0.76rem;">View &rarr;</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- SCREEN 3: Guided, Non-Coached Capture -->
-          <div id="screen-3" class="phone-screen" aria-label="Guided Non-Coached Capture">
-            <div class="app-topbar">
-              <button type="button" class="app-btn-sm" data-goto="2">&larr; Home</button>
-              <div class="app-title">New Entry</div>
-              <button type="button" class="app-btn-sm app-btn-danger" data-goto="1">Lock</button>
-            </div>
-            <div class="screen-body">
-              <div id="capture-feed" class="chat-feed" aria-live="polite">
-                <div class="bubble app">
-                  Can you tell me what happened?
-                  <span class="bubble-meta">Open prompt &middot; Non-leading</span>
-                </div>
-                <div class="bubble app">
-                  Take your time. There's no rush. You can use your voice, type a few words, or add a photo.
-                  <span class="bubble-meta">Saved locally in encrypted memory</span>
-                </div>
-              </div>
-
-              <div class="capture-bar" role="group" aria-label="Capture options">
-                <button type="button" class="capture-btn" id="cap-voice">&#127908; Voice</button>
-                <button type="button" class="capture-btn" id="cap-text">&#9998; Text</button>
-                <button type="button" class="capture-btn" id="cap-photo">&#128247; Photo</button>
-              </div>
-
-              <button type="button" class="primary-action-btn" data-goto="4">
-                Seal This Entry &rarr;
-              </button>
-            </div>
-          </div>
-
-          <!-- SCREEN 4: Sealed Evidence & Digital Wax Seal -->
-          <div id="screen-4" class="phone-screen" aria-label="Sealed Evidence and Digital Wax Seal">
-            <div class="app-topbar">
-              <button type="button" class="app-btn-sm" data-goto="2">&larr; Home</button>
-              <div class="app-title">Incident #14</div>
-              <button type="button" class="app-btn-sm app-btn-danger" data-goto="1">Lock</button>
-            </div>
-            <div class="screen-body">
-              <div class="seal-card">
-                <div class="wax-seal-row">
-                  <div class="wax-seal-emblem" aria-hidden="true">SEALED</div>
-                  <div>
-                    <strong style="font-size:0.88rem;display:block;">Digital Wax Seal Active</strong>
-                    <span style="font-size:0.73rem;color:#8FA89A;">Thu 19 Feb &middot; 21:14 UTC</span>
-                  </div>
-                </div>
-
-                <ul class="seal-meta-list">
-                  <li>
-                    <span>Tamper-Proof Timestamp</span>
-                    <span class="seal-tag">Verified &#10003;</span>
-                  </li>
-                  <li>
-                    <span>Non-Coaching Log</span>
-                    <span class="seal-tag">0 Leading Qs</span>
-                  </li>
-                  <li>
-                    <span>SHA-256 Fingerprint</span>
-                    <span style="font-family:monospace;font-size:0.68rem;color:#8FA89A;">9f4c...e21a</span>
-                  </li>
-                </ul>
-
-                <div id="verify-status" class="verify-box" aria-live="polite">
-                  Independent verification: <strong>Intact &amp; unaltered</strong> since capture.
-                </div>
-
-                <button type="button" class="app-btn-sm" id="btn-run-verify" style="width:100%;padding:8px;">
-                  Run Independent Seal Check
-                </button>
-              </div>
-
-              <button type="button" class="primary-action-btn" data-goto="5" style="margin-top:auto;">
-                Share Sealed Pack &rarr;
-              </button>
-            </div>
-          </div>
-
-          <!-- SCREEN 5: Share on Your Terms -->
-          <div id="screen-5" class="phone-screen" aria-label="Share on Your Terms">
-            <div class="app-topbar">
-              <button type="button" class="app-btn-sm" data-goto="4">&larr; Seal</button>
-              <div class="app-title">Share on Your Terms</div>
-              <button type="button" class="app-btn-sm app-btn-danger" data-goto="1">Lock</button>
-            </div>
-            <div class="screen-body">
-              <button type="button" class="share-option selected" data-share="email">
-                <strong>1. Email Sealed Pack</strong>
-                <span>Send encrypted pack to a trusted friend or solicitor</span>
-              </button>
-
-              <button type="button" class="share-option" data-share="qr">
-                <strong>2. In-Person QR + 6-Word Key</strong>
-                <span>Hand over face-to-face with zero internet trace</span>
-              </button>
-
-              <button type="button" class="share-option" data-share="desk">
-                <strong>3. Staffed Support Desk</strong>
-                <span>Encrypted delivery to a verified DV caseworker</span>
-              </button>
-
-              <div id="share-preview" class="share-preview" aria-live="polite">
-                <strong>Email Sealed Pack Ready</strong><br>
-                Creates a password-protected bundle with the Digital Wax Seal receipt. You choose who gets the key.
-              </div>
-
-              <button type="button" class="primary-action-btn" data-goto="6" style="margin-top:auto;">
-                See Support Desk Reply &rarr;
-              </button>
-            </div>
-          </div>
-
-          <!-- SCREEN 6: Quiet Support Desk Replies -->
-          <div id="screen-6" class="phone-screen" aria-label="Quiet Support Desk Replies">
-            <div class="app-topbar">
-              <button type="button" class="app-btn-sm" data-goto="2">&larr; Home</button>
-              <div class="app-title">Support Desk</div>
-              <button type="button" class="app-btn-sm app-btn-danger" data-goto="1">Lock</button>
-            </div>
-            <div class="screen-body">
-              <div class="desk-header-pill">
-                <span>Sarah M. &middot; DV Caseworker</span>
-                <span style="color:#3DA18E;font-weight:700;">Encrypted</span>
-              </div>
-
-              <div id="desk-feed" class="chat-feed" aria-live="polite">
-                <div class="bubble app">
-                  Hi &mdash; we received your sealed pack safely. There is no rush to do anything tonight. When you're ready, we can arrange a safe call or legal referral.
-                  <span class="bubble-meta">Arrived inside Calc+ &middot; Never in SMS or email</span>
-                </div>
-              </div>
-
-              <div class="quick-replies" role="group" aria-label="Quick encrypted replies">
-                <button type="button" class="quick-reply-btn" data-reply="Thank you, I'm safe tonight. Can we speak tomorrow at 10am?">
-                  Reply: "Thank you, I'm safe tonight. Can we speak tomorrow?"
-                </button>
-                <button type="button" class="quick-reply-btn" data-reply="Please keep my sealed pack on file for my solicitor.">
-                  Reply: "Please keep my sealed pack on file for my solicitor."
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div id="phone-toast" class="phone-toast" role="status" aria-live="polite"></div>
-
-          <div class="home-indicator" aria-hidden="true"><span></span></div>
-        </div>
+    <div class="step-card">
+      <div class="step-meta">
+        <span id="step-kicker" class="step-kicker">Step 1 of 6</span>
+        <span id="source-tag" class="source-tag">Real S20 FE Capture</span>
       </div>
-      <p class="phone-caption">Interactive 320&times;640 prototype &mdash; all buttons work</p>
-    </section>
+      <h2 id="step-title" class="step-title">Calc+ Disguise</h2>
+      <p id="step-desc" class="step-desc"></p>
+      <div id="try-callout" class="try-callout"></div>
 
-    <!-- Right: Plain-English Guided Walkthrough -->
-    <section class="guide-panel" aria-label="Step-by-step walkthrough guide">
-      <div class="step-meta-bar">
-        <span id="step-counter" class="step-counter">Step 1 of 6</span>
-        <div class="step-nav-btns">
-          <button type="button" class="nav-btn" id="btn-prev" disabled>&larr; Previous</button>
-          <button type="button" class="nav-btn primary" id="btn-next">Next Step &rarr;</button>
+      <div id="steps-grid" class="steps-grid" role="tablist" aria-label="Walkthrough steps"></div>
+
+      <div class="controls-row">
+        <div class="btn-group">
+          <button id="btn-prev" class="btn" type="button">&larr; Previous</button>
+          <button id="btn-next" class="btn btn-primary" type="button">Next step &rarr;</button>
+          <button id="btn-reset" class="btn" type="button">Reset</button>
         </div>
+        <span class="kbd-hint">Keys: &larr; / &rarr;</span>
       </div>
-
-      <div class="guide-active-card" aria-live="polite">
-        <h2 id="guide-title">Calc+ Disguise</h2>
-        <p id="guide-desc">On the surface, MMI is a real working calculator called Calc+. If someone picks up your phone, they only see a calculator. Tapping Quick Lock from anywhere inside the vault snaps straight back here in a split second.</p>
-        <div class="try-callout">
-          <strong>Try it on the phone:</strong> <span id="guide-try">Do a sum on the keypad, or tap the highlighted "Unlock Vault Shortcut" (or enter 2 4 6 8 =) to open the private vault.</span>
-        </div>
-      </div>
-
-      <ol class="step-list" aria-label="Walkthrough steps">
-        <li>
-          <button type="button" class="step-item-btn active" data-step="1" aria-current="step">
-            <span class="step-num">1</span>
-            <span class="step-item-text">
-              <strong>Calc+ Disguise</strong>
-              <span>A real working calculator on the surface with instant emergency exit.</span>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="step-item-btn" data-step="2">
-            <span class="step-num">2</span>
-            <span class="step-item-text">
-              <strong>Private Vault Home</strong>
-              <span>Calm, high-contrast dark home screen with Quick Capture, Incidents, and Inbox.</span>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="step-item-btn" data-step="3">
-            <span class="step-num">3</span>
-            <span class="step-item-text">
-              <strong>Guided, Non-Coached Capture</strong>
-              <span>Warm, open-ended prompts with voice, text, and photo capture.</span>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="step-item-btn" data-step="4">
-            <span class="step-num">4</span>
-            <span class="step-item-text">
-              <strong>Sealed Evidence &amp; Digital Wax Seal</strong>
-              <span>Tamper-proof timestamp, non-coaching log badge, and independent verification.</span>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="step-item-btn" data-step="5">
-            <span class="step-num">5</span>
-            <span class="step-item-text">
-              <strong>Share on Your Terms</strong>
-              <span>Email a sealed pack, hand over via QR + 6-word key, or send to a Support Desk.</span>
-            </span>
-          </button>
-        </li>
-        <li>
-          <button type="button" class="step-item-btn" data-step="6">
-            <span class="step-num">6</span>
-            <span class="step-item-text">
-              <strong>Quiet Support Desk Replies</strong>
-              <span>Two-way encrypted replies from a DV caseworker inside Calc+ &mdash; never SMS or email.</span>
-            </span>
-          </button>
-        </li>
-      </ol>
-    </section>
-  </div>
+    </div>
+  </section>
 </main>
 
 <script>
-(function () {
-  const STEPS = {
-    1: {
-      title: "Calc+ Disguise",
-      desc: "On the surface, MMI is a real working calculator called Calc+. If someone picks up your phone, they only see a calculator. Tapping Quick Lock from anywhere inside the vault snaps straight back here in a split second.",
-      tryText: "Do a sum on the keypad, or tap the highlighted \"Unlock Vault Shortcut\" (or enter 2 4 6 8 =) to open the private vault."
-    },
-    2: {
-      title: "Private Vault Home",
-      desc: "Inside the vault, the screen is calm, dark, and uncluttered. Everything stays encrypted on your phone with zero cloud backups. From here you can capture a new incident, review sealed records, or read quiet replies.",
-      tryText: "Tap \"+ Quick Capture\" to start recording an incident, or tap \"Quick Lock\" to test the instant disguise."
-    },
-    3: {
-      title: "Guided, Non-Coached Capture",
-      desc: "MMI uses gentle, open-ended prompts (\"Can you tell me what happened?\") and never asks leading questions. That keeps the experience calm for you and protects the credibility of your account later.",
-      tryText: "Tap Voice, Text, or Photo at the bottom of the phone to add an entry, then tap \"Seal This Entry\"."
-    },
-    4: {
-      title: "Sealed Evidence & Digital Wax Seal",
-      desc: "The moment you save, MMI applies a Digital Wax Seal: a tamper-proof timestamp, a non-coaching log badge, and a cryptographic fingerprint that any court or solicitor can independently verify.",
-      tryText: "Tap \"Run Independent Seal Check\" to verify the seal, then tap \"Share Sealed Pack\"."
-    },
-    5: {
-      title: "Share on Your Terms",
-      desc: "Nothing ever leaves your phone without your explicit choice. You can email a sealed pack to a friend or solicitor, share face-to-face using a QR code and 6-word key, or send directly to a staffed Support Desk.",
-      tryText: "Tap each of the 3 sharing options on the phone to preview how they work, then continue to Support Desk Replies."
-    },
-    6: {
-      title: "Quiet Support Desk Replies",
-      desc: "When you reach out to a staffed domestic abuse Support Desk, their encrypted replies arrive quietly inside Calc+ &mdash; never as a text message, notification banner, or email that an abuser could see.",
-      tryText: "Tap one of the quick replies on the phone to send an encrypted message back, or tap \"Lock\" to return to Calc+."
-    }
-  };
-
-  let currentStep = 1;
-  const totalSteps = 6;
-
-  const stepCounter = document.getElementById("step-counter");
-  const guideTitle = document.getElementById("guide-title");
-  const guideDesc = document.getElementById("guide-desc");
-  const guideTry = document.getElementById("guide-try");
-  const btnPrev = document.getElementById("btn-prev");
-  const btnNext = document.getElementById("btn-next");
-  const toastEl = document.getElementById("phone-toast");
-  let toastTimer = null;
-
-  function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+const STEPS = [
+  {
+    id: 0,
+    shortLabel: 'Calc+ Disguise',
+    title: 'Calc+ Disguise',
+    source: 'Real S20 FE Capture',
+    img: 'screens/mmi-01-calc.png',
+    alt: 'MMI disguised as a working Calc+ calculator',
+    desc: 'MMI launches as a real, working calculator ("Calc+") with zero network requests. Entering your private PIN unlocks the encrypted vault; a duress PIN opens a benign decoy history.',
+    tryHtml: '<strong>Try tapping:</strong> Tap the calculator keypad on the phone to unlock into private onboarding.',
+    hotspots: [
+      { left: '6%', top: '42%', width: '88%', height: '52%', label: 'Unlock vault →', target: 1 }
+    ]
+  },
+  {
+    id: 1,
+    shortLabel: 'Private Onboarding',
+    title: 'Private, Offline-First Setup',
+    source: 'Real S20 FE Capture',
+    img: 'screens/mmi-02-onboarding.png',
+    alt: 'MMI private onboarding welcome screen',
+    desc: 'First-time setup explains how everything stays encrypted on-device with your own key. No account, no email address, and no cloud sync required to start documenting.',
+    tryHtml: '<strong>Try tapping:</strong> Tap the primary button on the phone to enter the MMI Vault Home.',
+    hotspots: [
+      { left: '8%', top: '76%', width: '84%', height: '12%', label: 'Enter vault →', target: 2 }
+    ]
+  },
+  {
+    id: 2,
+    shortLabel: 'Vault Home (Me / Myself / I)',
+    title: 'Three-Tab Vault Home',
+    source: 'Real Flutter App Screen',
+    img: 'screens/mmi-03-home.png',
+    alt: 'MMI Home screen with Me, Myself, and I tabs and Record what happened button',
+    desc: 'Inside the vault, MMI is organized into three calm tabs: Me (record & timeline), Myself (rights & support), and I (encrypted sharing). The top-right × button exits instantly back to Calc+.',
+    tryHtml: '<strong>Try tapping:</strong> Tap <em>Record what happened</em> to start a safety-gated capture, or × to quick-exit.',
+    hotspots: [
+      { left: '6%', top: '14%', width: '88%', height: '9%', label: 'Record what happened →', target: 3 },
+      { left: '82%', top: '1%', width: '15%', height: '6%', label: 'Quick exit', target: 0, isExit: true }
+    ]
+  },
+  {
+    id: 3,
+    shortLabel: 'Safety-Gated Capture',
+    title: 'Safety Gate Before Recording',
+    source: 'Real Flutter App Screen',
+    img: 'screens/mmi-04-capture.png',
+    alt: 'MMI Safety Gate screen asking Are you somewhere safe right now?',
+    desc: 'Before starting a guided voice/text conversation, MMI checks whether you are somewhere safe right now. "Yes, I\'m safe" opens guided capture; "No" switches to discreet silent capture.',
+    tryHtml: '<strong>Try tapping:</strong> Tap <em>Yes, I\'m safe</em> to see how captured facts are reviewed and sealed.',
+    hotspots: [
+      { left: '6%', top: '49%', width: '88%', height: '9%', label: 'Continue to summary →', target: 4 },
+      { left: '82%', top: '1%', width: '15%', height: '6%', label: 'Quick exit', target: 0, isExit: true }
+    ]
+  },
+  {
+    id: 4,
+    shortLabel: 'Summary & Digital Seal',
+    title: 'Review & Cryptographic Seal',
+    source: 'Real Flutter App Screen',
+    img: 'screens/mmi-05-evidence.png',
+    alt: 'MMI Incident Summary screen showing When, Who, Where extracted fields and Seal & save button',
+    desc: 'MMI extracts key details (When, Who, Where) for you to verify or edit in your own words, then seals the record with a tamper-evident hash chain and cryptographic timestamp.',
+    tryHtml: '<strong>Try tapping:</strong> Tap <em>Seal &amp; save</em> to proceed to the encrypted Sharing Hub.',
+    hotspots: [
+      { left: '50%', top: '90%', width: '45%', height: '8%', label: 'Seal & save →', target: 5 },
+      { left: '82%', top: '1%', width: '15%', height: '6%', label: 'Quick exit', target: 0, isExit: true }
+    ]
+  },
+  {
+    id: 5,
+    shortLabel: 'Encrypted Sharing Hub',
+    title: 'Share Evidence on Your Terms',
+    source: 'Real Flutter App Screen',
+    img: 'screens/mmi-06-share.png',
+    alt: 'MMI Share evidence hub with Confidential Desk, Official legal forms, Submission pack, Case brief, and Emergency export',
+    desc: 'When you choose to share, MMI supports end-to-end encrypted Desk messages, auto-filled legal forms, court submission packs, verification-QR case briefs, and offline emergency exports.',
+    tryHtml: '<strong>Try tapping:</strong> Tap <em>Confidential Desk / Mailbox</em> or <em>Reset</em> to replay from Calc+.',
+    hotspots: [
+      { left: '6%', top: '32%', width: '88%', height: '11%', label: 'Replay from Calc+ ↺', target: 0 },
+      { left: '82%', top: '1%', width: '15%', height: '6%', label: 'Quick exit', target: 0, isExit: true }
+    ]
   }
+];
 
-  function goToStep(step) {
-    if (step < 1 || step > totalSteps) return;
-    currentStep = step;
+let currentStep = 0;
 
-    for (let i = 1; i <= totalSteps; i++) {
-      const scr = document.getElementById("screen-" + i);
-      if (scr) scr.classList.toggle("active", i === step);
-    }
+const screenImg = document.getElementById('screen-img');
+const hotspotLayer = document.getElementById('hotspot-layer');
+const stepKicker = document.getElementById('step-kicker');
+const sourceTag = document.getElementById('source-tag');
+const stepTitle = document.getElementById('step-title');
+const stepDesc = document.getElementById('step-desc');
+const tryCallout = document.getElementById('try-callout');
+const stepsGrid = document.getElementById('steps-grid');
+const btnPrev = document.getElementById('btn-prev');
+const btnNext = document.getElementById('btn-next');
+const btnReset = document.getElementById('btn-reset');
 
-    document.querySelectorAll(".step-item-btn").forEach((btn) => {
-      const s = Number(btn.dataset.step);
-      const isActive = s === step;
-      btn.classList.toggle("active", isActive);
-      if (isActive) btn.setAttribute("aria-current", "step");
-      else btn.removeAttribute("aria-current");
-    });
+function renderStepPills() {
+  stepsGrid.innerHTML = '';
+  STEPS.forEach((step, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'step-pill' + (idx === currentStep ? ' active' : '');
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', idx === currentStep ? 'true' : 'false');
+    btn.innerHTML = `<span class="step-num">${idx + 1}</span><span>${step.shortLabel}</span>`;
+    btn.addEventListener('click', () => goToStep(idx));
+    stepsGrid.appendChild(btn);
+  });
+}
 
-    const data = STEPS[step];
-    stepCounter.textContent = "Step " + step + " of " + totalSteps;
-    guideTitle.textContent = data.title;
-    guideDesc.innerHTML = data.desc;
-    guideTry.textContent = data.tryText;
+function goToStep(idx) {
+  currentStep = Math.max(0, Math.min(STEPS.length - 1, idx));
+  const step = STEPS[currentStep];
 
-    btnPrev.disabled = step === 1;
-    btnNext.disabled = step === totalSteps;
-    btnNext.textContent = step === totalSteps ? "Done" : "Next Step \u2192";
+  screenImg.src = step.img;
+  screenImg.alt = step.alt;
+  stepKicker.textContent = `Step ${currentStep + 1} of ${STEPS.length}`;
+  sourceTag.textContent = step.source;
+  stepTitle.textContent = step.title;
+  stepDesc.textContent = step.desc;
+  tryCallout.innerHTML = step.tryHtml;
+
+  hotspotLayer.innerHTML = '';
+  step.hotspots.forEach((h) => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'hotspot' + (h.isExit ? ' hotspot-exit' : '');
+    el.style.left = h.left;
+    el.style.top = h.top;
+    el.style.width = h.width;
+    el.style.height = h.height;
+    el.setAttribute('aria-label', h.label);
+    el.innerHTML = `<span class="hotspot-badge">${h.label}</span>`;
+    el.addEventListener('click', () => goToStep(h.target));
+    hotspotLayer.appendChild(el);
+  });
+
+  btnPrev.disabled = currentStep === 0;
+  btnNext.textContent = currentStep === STEPS.length - 1 ? 'Replay ↺' : 'Next step →';
+  renderStepPills();
+}
+
+btnPrev.addEventListener('click', () => goToStep(currentStep - 1));
+btnNext.addEventListener('click', () => {
+  if (currentStep === STEPS.length - 1) {
+    goToStep(0);
+  } else {
+    goToStep(currentStep + 1);
   }
+});
+btnReset.addEventListener('click', () => goToStep(0));
 
-  btnPrev.addEventListener("click", () => goToStep(currentStep - 1));
-  btnNext.addEventListener("click", () => goToStep(currentStep + 1));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') goToStep((currentStep + 1) % STEPS.length);
+  if (e.key === 'ArrowLeft') goToStep((currentStep - 1 + STEPS.length) % STEPS.length);
+});
 
-  document.querySelectorAll(".step-item-btn").forEach((btn) => {
-    btn.addEventListener("click", () => goToStep(Number(btn.dataset.step)));
-  });
-
-  document.querySelectorAll("[data-goto]").forEach((el) => {
-    el.addEventListener("click", () => {
-      const target = Number(el.dataset.goto);
-      if (target === 1 && currentStep !== 1) {
-        resetCalc();
-        showToast("Locked instantly to Calc+");
-      }
-      goToStep(target);
-    });
-  });
-
-  // Working Calc+ logic
-  const calcExprEl = document.getElementById("calc-expr");
-  const calcValEl = document.getElementById("calc-val");
-  let calcInput = "";
-
-  function resetCalc() {
-    calcInput = "";
-    calcExprEl.textContent = "";
-    calcValEl.textContent = "0";
-  }
-
-  function safeEval(expr) {
-    if (!/^[0-9+\-*/.% ]+$/.test(expr)) return "Error";
-    try {
-      const res = Function('"use strict"; return (' + expr + ')')();
-      if (!isFinite(res)) return "Error";
-      return String(Math.round(res * 1000000) / 1000000);
-    } catch {
-      return "Error";
-    }
-  }
-
-  document.querySelectorAll("[data-calc]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const key = btn.dataset.calc;
-      if (key === "C") {
-        resetCalc();
-        return;
-      }
-      if (key === "BS") {
-        calcInput = calcInput.slice(0, -1);
-        calcValEl.textContent = calcInput || "0";
-        return;
-      }
-      if (key === "=") {
-        if (calcInput === "2468") {
-          resetCalc();
-          showToast("Vault unlocked");
-          goToStep(2);
-          return;
-        }
-        if (!calcInput) return;
-        calcExprEl.textContent = calcInput.replace(/\*/g, "×").replace(/\//g, "÷") + " =";
-        const out = safeEval(calcInput);
-        calcValEl.textContent = out;
-        calcInput = out === "Error" ? "" : out;
-        return;
-      }
-      calcInput += key;
-      calcValEl.textContent = calcInput.replace(/\*/g, "×").replace(/\//g, "÷");
-    });
-  });
-
-  document.getElementById("btn-unlock-shortcut").addEventListener("click", () => {
-    resetCalc();
-    showToast("PIN 2468 accepted — Vault unlocked");
-    goToStep(2);
-  });
-
-  // Step 3: Interactive Capture
-  const captureFeed = document.getElementById("capture-feed");
-  function appendCaptureBubble(text, meta) {
-    const div = document.createElement("div");
-    div.className = "bubble user";
-    div.innerHTML = text + '<span class="bubble-meta">' + meta + '</span>';
-    captureFeed.appendChild(div);
-    captureFeed.scrollTop = captureFeed.scrollHeight;
-  }
-
-  document.getElementById("cap-voice").addEventListener("click", () => {
-    appendCaptureBubble("&#127908; Voice note recorded (0:42)", "Encrypted in RAM &middot; Ready to seal");
-    showToast("Voice note captured locally");
-  });
-  document.getElementById("cap-text").addEventListener("click", () => {
-    appendCaptureBubble("He shouted at the front door at 9:10pm and threw my keys into the garden.", "Typed note &middot; Timestamped");
-    showToast("Note added to entry");
-  });
-  document.getElementById("cap-photo").addEventListener("click", () => {
-    appendCaptureBubble("&#128247; Photo attached (hidden from phone gallery)", "Metadata stripped &middot; Encrypted");
-    showToast("Photo captured privately");
-  });
-
-  // Step 4: Verify Seal
-  const verifyStatus = document.getElementById("verify-status");
-  document.getElementById("btn-run-verify").addEventListener("click", () => {
-    verifyStatus.innerHTML = "Checking cryptographic seal...";
-    setTimeout(() => {
-      verifyStatus.innerHTML = "<strong>&#10003; Verified:</strong> Hash matches RFC-3161 timestamp. Zero tampering detected.";
-      showToast("Digital Wax Seal verified");
-    }, 450);
-  });
-
-  // Step 5: Share Options
-  const sharePreview = document.getElementById("share-preview");
-  const SHARE_CONTENT = {
-    email: "<strong>Email Sealed Pack Ready</strong><br>Creates an encrypted bundle with the Digital Wax Seal receipt. Send to a trusted friend or solicitor — you control the key.",
-    qr: "<strong>In-Person QR + 6-Word Key</strong><br>Scan face-to-face with zero cloud or network trace.<div class='key-words'><span>amber</span><span>river</span><span>lantern</span><span>cedar</span><span>quiet</span><span>north</span></div>",
-    desk: "<strong>Staffed Support Desk Delivery</strong><br>Sends directly to a verified domestic abuse caseworker. Replies arrive quietly inside Calc+."
-  };
-
-  document.querySelectorAll(".share-option").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".share-option").forEach((b) => b.classList.remove("selected"));
-      btn.classList.add("selected");
-      sharePreview.innerHTML = SHARE_CONTENT[btn.dataset.share];
-    });
-  });
-
-  // Step 6: Quiet Support Desk Replies
-  const deskFeed = document.getElementById("desk-feed");
-  document.querySelectorAll(".quick-reply-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const div = document.createElement("div");
-      div.className = "bubble user";
-      div.innerHTML = btn.dataset.reply + '<span class="bubble-meta">Sent encrypted inside Calc+</span>';
-      deskFeed.appendChild(div);
-      deskFeed.scrollTop = deskFeed.scrollHeight;
-      showToast("Encrypted reply sent");
-    });
-  });
-})();
+goToStep(0);
 </script>
 </body>
 </html>
