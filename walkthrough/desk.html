@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staffed Multi-Mailbox Desk Console — Interactive Walkthrough | Digital Compass Foundation</title>
+<meta name="description" content="Interactive prototype of the Digital Compass Foundation Staffed Multi-Mailbox Desk Console: local keyfile unlock, multi-mailbox HTTPS and Tor intake, offline pack verification, and encrypted reply.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1A2332;
+  --navy-deep: #111824;
+  --charcoal: #243040;
+  --charcoal-light: #2E3D52;
+  --teal: #2A7D6E;
+  --teal-light: #3DA18E;
+  --teal-dark: #1F5F54;
+  --sand: #F5F0E8;
+  --sand-dark: #EAE2D5;
+  --terracotta: #C4725A;
+  --sage: #A3BDB0;
+  --white-warm: #F0EDE6;
+  --ink-muted: #526071;
+  --border-light: #DDD6C9;
+  --border-dark: rgba(255, 255, 255, 0.1);
+  --tor-purple: #7C5CFA;
+  --tor-bg: rgba(124, 92, 250, 0.14);
+  --green-ok: #1E7E5A;
+  --green-bg: #E6F5EE;
+  --green-border: #A7DFC7;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-console: 0 24px 60px rgba(17, 24, 36, 0.28);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--sand);
+  color: var(--navy);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+/* TOP HEADER */
+.top-nav {
+  background: var(--navy);
+  border-bottom: 1px solid var(--border-dark);
+  color: var(--white-warm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.top-nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--sage);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.18s ease;
+}
+
+.back-link:hover {
+  color: #FFFFFF;
+  border-color: var(--teal-light);
+  background: rgba(61, 161, 142, 0.12);
+}
+
+.nav-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white-warm);
+}
+
+.nav-badge {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(61, 161, 142, 0.2);
+  color: var(--teal-light);
+  border: 1px solid rgba(61, 161, 142, 0.35);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.proto-switchers {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.proto-pill {
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  color: var(--sage);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.18s ease;
+}
+
+.proto-pill:hover {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.proto-pill.active {
+  background: var(--teal);
+  color: #FFFFFF;
+  border-color: var(--teal);
+}
+
+/* MAIN WRAPPER */
+.page-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 2.5rem;
+}
+
+/* WALKTHROUGH BAR */
+.walkthrough-bar {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 8px 24px rgba(26, 35, 50, 0.06);
+}
+
+.wt-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.wt-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.wt-step-btn {
+  appearance: none;
+  border: 1px solid var(--border-light);
+  background: var(--sand);
+  color: var(--charcoal);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: all 0.18s ease;
+}
+
+.wt-step-btn:hover {
+  border-color: var(--teal);
+  color: var(--navy);
+}
+
+.wt-step-btn.active {
+  background: var(--navy);
+  color: var(--white-warm);
+  border-color: var(--navy);
+}
+
+.wt-step-btn.completed {
+  background: rgba(42, 125, 110, 0.12);
+  border-color: rgba(42, 125, 110, 0.35);
+  color: var(--teal-dark);
+}
+
+.wt-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(26, 35, 50, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.wt-step-btn.active .wt-step-num {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.wt-step-btn.completed .wt-step-num {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.wt-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.wt-btn {
+  appearance: none;
+  border: 1px solid var(--border-light);
+  background: #FFFFFF;
+  color: var(--navy);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.wt-btn:hover:not(:disabled) {
+  border-color: var(--teal);
+  color: var(--teal-dark);
+}
+
+.wt-btn.primary {
+  background: var(--teal);
+  color: #FFFFFF;
+  border-color: var(--teal);
+}
+
+.wt-btn.primary:hover:not(:disabled) {
+  background: var(--teal-light);
+  border-color: var(--teal-light);
+}
+
+.wt-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wt-guide {
+  background: var(--sand);
+  border-left: 4px solid var(--teal);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0.65rem 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.wt-guide-text {
+  font-size: 0.84rem;
+  color: var(--charcoal);
+}
+
+.wt-guide-text strong {
+  color: var(--navy);
+}
+
+.wt-reset-link {
+  background: none;
+  border: none;
+  color: var(--teal-dark);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+/* DESKTOP CONSOLE FRAME */
+.browser-frame {
+  background: var(--navy);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-console);
+  border: 1px solid rgba(26, 35, 50, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+}
+
+.browser-chrome {
+  background: var(--navy-deep);
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.tl {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.tl-red { background: #E06C75; }
+.tl-amber { background: #E5C07B; }
+.tl-green { background: #98C379; }
+
+.address-bar {
+  flex: 1;
+  max-width: 560px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--sage);
+  font-size: 0.76rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.address-lock {
+  color: var(--teal-light);
+  display: inline-flex;
+}
+
+.key-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(196, 114, 90, 0.18);
+  color: #F4B39E;
+  border: 1px solid rgba(196, 114, 90, 0.35);
+  white-space: nowrap;
+}
+
+.key-status-pill.unlocked {
+  background: rgba(42, 125, 110, 0.22);
+  color: #7CE2CE;
+  border-color: rgba(61, 161, 142, 0.45);
+}
+
+.key-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* LOCKED VIEW (STEP 1) */
+.lock-screen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+  background: radial-gradient(circle at 75% 20%, rgba(42, 125, 110, 0.16), transparent 55%),
+              linear-gradient(160deg, var(--navy) 0%, var(--charcoal) 100%);
+}
+
+.lock-card {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  color: var(--white-warm);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.lock-icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(61, 161, 142, 0.16);
+  border: 1px solid rgba(61, 161, 142, 0.35);
+  color: var(--teal-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.lock-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.45rem;
+  color: var(--white-warm);
+}
+
+.lock-card p {
+  font-size: 0.86rem;
+  color: var(--sage);
+  margin-bottom: 1.35rem;
+}
+
+.keyfile-dropzone {
+  border: 2px dashed rgba(163, 189, 176, 0.35);
+  border-radius: var(--radius-md);
+  background: rgba(17, 24, 36, 0.45);
+  padding: 1.35rem 1rem;
+  margin-bottom: 1.15rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.keyfile-dropzone:hover {
+  border-color: var(--teal-light);
+  background: rgba(42, 125, 110, 0.12);
+}
+
+.keyfile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: var(--white-warm);
+  margin-bottom: 0.6rem;
+}
+
+.dropzone-hint {
+  font-size: 0.78rem;
+  color: var(--sage);
+}
+
+.unlock-btn {
+  width: 100%;
+  appearance: none;
+  border: none;
+  background: var(--teal);
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.unlock-btn:hover {
+  background: var(--teal-light);
+  transform: translateY(-1px);
+}
+
+.lock-guarantees {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-dark);
+  text-align: left;
+}
+
+.lock-g-item {
+  font-size: 0.72rem;
+  color: var(--sage);
+}
+
+.lock-g-item strong {
+  display: block;
+  color: var(--white-warm);
+  margin-bottom: 0.15rem;
+}
+
+/* UNLOCKED 3-PANE CONSOLE */
+.console-workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 260px 300px 1fr;
+  min-height: 590px;
+  background: var(--sand);
+}
+
+.console-workspace[hidden],
+.lock-screen[hidden] {
+  display: none;
+}
+
+/* LEFT SIDEBAR: MAILBOXES */
+.sidebar {
+  background: var(--charcoal);
+  color: var(--white-warm);
+  border-right: 1px solid var(--border-dark);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0.75rem;
+}
+
+.sidebar-org {
+  padding: 0.25rem 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--border-dark);
+  margin-bottom: 0.85rem;
+}
+
+.sidebar-org-name {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--white-warm);
+}
+
+.sidebar-org-sub {
+  font-size: 0.72rem;
+  color: var(--sage);
+  margin-top: 0.15rem;
+}
+
+.sidebar-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--sage);
+  padding: 0 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.mailbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mailbox-btn {
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--white-warm);
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.mailbox-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mailbox-btn.active {
+  background: var(--navy);
+  border-color: rgba(61, 161, 142, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.mb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.mb-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.mb-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(61, 161, 142, 0.22);
+  color: var(--teal-light);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+}
+
+.mb-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.transport-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+}
+
+.tag-https {
+  background: rgba(42, 125, 110, 0.24);
+  color: #7CE2CE;
+}
+
+.tag-tor {
+  background: var(--tor-bg);
+  color: #C4B5FD;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 0.75rem 0.5rem 0.25rem;
+  border-top: 1px solid var(--border-dark);
+  font-size: 0.72rem;
+  color: var(--sage);
+}
+
+.sidebar-footer strong {
+  color: var(--white-warm);
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+/* MIDDLE PANE: INCOMING CASES */
+.case-list-pane {
+  background: #FAF7F2;
+  border-right: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.pane-header {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+  background: #FFFFFF;
+}
+
+.pane-header h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.pane-header p {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.case-items {
+  padding: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+}
+
+.case-card {
+  width: 100%;
+  text-align: left;
+  appearance: none;
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.case-card:hover {
+  border-color: var(--teal);
+}
+
+.case-card.active {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px rgba(42, 125, 110, 0.16);
+  background: #F4FAF8;
+}
+
+.case-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.case-ref {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.case-time {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.case-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+}
+
+.case-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.mini-badge {
+  padding: 0.1rem 0.42rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.67rem;
+}
+
+.mini-verified {
+  background: var(--green-bg);
+  color: var(--green-ok);
+}
+
+.mini-cleared {
+  background: rgba(26, 35, 50, 0.08);
+  color: var(--charcoal);
+}
+
+/* RIGHT PANE: CASE INSPECTOR */
+.inspector-pane {
+  background: var(--sand);
+  padding: 1.15rem 1.35rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.verify-banner {
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.verify-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.verify-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--green-ok);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.verify-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #13533B;
+}
+
+.verify-sub {
+  font-size: 0.76rem;
+  color: #21684D;
+  margin-top: 0.15rem;
+}
+
+.verify-hash {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--green-border);
+  color: #13533B;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+}
+
+.inspector-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 0.95rem;
+}
+
+.panel-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+}
+
+.panel-box h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.tl-item {
+  border-left: 2px solid var(--teal);
+  padding-left: 0.75rem;
+}
+
+.tl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.2rem;
+}
+
+.tl-date {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.wax-seal {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  background: rgba(42, 125, 110, 0.1);
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+}
+
+.tl-body {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.non-coaching-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nc-item {
+  background: var(--sand);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.7rem;
+  font-size: 0.75rem;
+  color: var(--charcoal);
+}
+
+.nc-item strong {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--teal-dark);
+  margin-bottom: 0.12rem;
+}
+
+/* REPLY & RELAY ACK BOX */
+.reply-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+}
+
+.reply-box h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sample-chips {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.sample-chip {
+  appearance: none;
+  border: 1px solid rgba(42, 125, 110, 0.3);
+  background: rgba(42, 125, 110, 0.06);
+  color: var(--teal-dark);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sample-chip:hover {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.reply-textarea {
+  width: 100%;
+  min-height: 74px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.8rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  color: var(--navy);
+  resize: vertical;
+  margin-bottom: 0.65rem;
+}
+
+.reply-textarea:focus {
+  outline: 2px solid var(--teal-light);
+  border-color: var(--teal);
+}
+
+.reply-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-send {
+  appearance: none;
+  border: none;
+  background: var(--teal);
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.58rem 1.05rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.btn-send:hover {
+  background: var(--teal-light);
+}
+
+.btn-ack {
+  appearance: none;
+  border: 1.5px solid var(--terracotta);
+  background: transparent;
+  color: var(--terracotta);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.52rem 0.95rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-ack:hover:not(:disabled) {
+  background: var(--terracotta);
+  color: #FFFFFF;
+}
+
+.btn-ack:disabled {
+  opacity: 0.6;
+  cursor: default;
+  border-color: var(--green-ok);
+  color: var(--green-ok);
+  background: var(--green-bg);
+}
+
+.sent-thread {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sent-msg {
+  background: #F4FAF8;
+  border: 1px solid rgba(42, 125, 110, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--navy);
+}
+
+.sent-msg-meta {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  margin-bottom: 0.2rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1040px) {
+  .console-workspace {
+    grid-template-columns: 220px 1fr;
+  }
+  .inspector-pane {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border-light);
+  }
+}
+
+@media (max-width: 720px) {
+  .console-workspace {
+    grid-template-columns: 1fr;
+  }
+  .inspector-grid {
+    grid-template-columns: 1fr;
+  }
+  .lock-guarantees {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION -->
+<header class="top-nav">
+  <div class="top-nav-inner">
+    <a href="../index.html#delivery" class="back-link">&larr; Back to DCF Home</a>
+    <div class="nav-title">
+      <span>Staffed Multi-Mailbox Desk Console</span>
+      <span class="nav-badge">Interactive Prototype</span>
+    </div>
+    <nav class="proto-switchers" aria-label="Prototype Switcher">
+      <a href="mmi.html" class="proto-pill">MMI Prototype</a>
+      <a href="openwitness.html" class="proto-pill">OpenWitness Prototype</a>
+      <a href="desk.html" class="proto-pill active" aria-current="page">Desk Console</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <!-- 4-STEP WALKTHROUGH BAR -->
+  <section class="walkthrough-bar" aria-label="Interactive Walkthrough Controls">
+    <div class="wt-top">
+      <div class="wt-steps" role="tablist">
+        <button type="button" class="wt-step-btn active" data-step="1" id="step-btn-1">
+          <span class="wt-step-num">1</span> Unlock Desk Locally
+        </button>
+        <button type="button" class="wt-step-btn" data-step="2" id="step-btn-2">
+          <span class="wt-step-num">2</span> Multi-Mailbox Switcher
+        </button>
+        <button type="button" class="wt-step-btn" data-step="3" id="step-btn-3">
+          <span class="wt-step-num">3</span> Inspect &amp; Verify Sealed Pack
+        </button>
+        <button type="button" class="wt-step-btn" data-step="4" id="step-btn-4">
+          <span class="wt-step-num">4</span> Encrypted Reply &amp; Burn/Ack
+        </button>
+      </div>
+      <div class="wt-nav-btns">
+        <button type="button" class="wt-btn" id="btn-prev" disabled>&larr; Prev</button>
+        <button type="button" class="wt-btn primary" id="btn-next">Next &rarr;</button>
+      </div>
+    </div>
+    <div class="wt-guide">
+      <div class="wt-guide-text" id="wt-guide-text">
+        <strong>Step 1 — Unlock Desk Locally:</strong> Drop the caseworker&rsquo;s local keyfile below. Private keys are decrypted in browser memory only and never touch the relay server.
+      </div>
+      <button type="button" class="wt-reset-link" id="btn-reset">Reset Walkthrough</button>
+    </div>
+  </section>
+
+  <!-- DESKTOP BROWSER / CONSOLE FRAME -->
+  <section class="browser-frame" aria-label="Staffed Multi-Mailbox Desk Console Simulation">
+    <div class="browser-chrome">
+      <div class="traffic-lights" aria-hidden="true">
+        <span class="tl tl-red"></span>
+        <span class="tl tl-amber"></span>
+        <span class="tl tl-green"></span>
+      </div>
+      <div class="address-bar">
+        <span class="address-lock" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        </span>
+        <span id="console-url">https://desk.communitylegal.org.au/console &middot; Zero-Knowledge Local Decryption</span>
+      </div>
+      <div class="key-status-pill" id="key-status-pill">
+        <span class="key-dot"></span>
+        <span id="key-status-text">Local Key: Locked</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: LOCAL KEYFILE UNLOCK SCREEN -->
+    <div class="lock-screen" id="lock-screen">
+      <div class="lock-card">
+        <div class="lock-icon-wrap" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        </div>
+        <h2>Unlock Staffed Desk Locally</h2>
+        <p>Community Legal &amp; Advocacy Desk &middot; Zero-Knowledge Intake Portal. Load your local keyfile to decrypt assigned mailboxes inside this browser tab.</p>
+
+        <div class="keyfile-dropzone" id="keyfile-dropzone" role="button" tabindex="0" aria-label="Simulate dropping local keyfile">
+          <div class="keyfile-chip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            sarah-chen-solicitor.dcfkey (Ed25519 / X25519)
+          </div>
+          <div class="dropzone-hint">Click anywhere here or press the button below to simulate 1-click local unlock</div>
+        </div>
+
+        <button type="button" class="unlock-btn" id="btn-unlock-desk">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+          Drop Local Keyfile &amp; Unlock Console
+        </button>
+
+        <div class="lock-guarantees">
+          <div class="lock-g-item">
+            <strong>Keys Stay Local</strong>
+            Never uploaded to DCF or relay servers.
+          </div>
+          <div class="lock-g-item">
+            <strong>Role-Isolated</strong>
+            Unlocks only your assigned mailboxes.
+          </div>
+          <div class="lock-g-item">
+            <strong>Memory-Only</strong>
+            Auto-wipes when the browser tab closes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEPS 2-4: UNLOCKED 3-PANE DESK CONSOLE -->
+    <div class="console-workspace" id="console-workspace" hidden>
+      <!-- LEFT SIDEBAR: MULTI-MAILBOX SWITCHER -->
+      <aside class="sidebar" aria-label="Assigned Mailboxes">
+        <div class="sidebar-org">
+          <div class="sidebar-org-name">Metro Legal Aid &amp; Rights Desk</div>
+          <div class="sidebar-org-sub">Signed in locally: Sarah Chen (Principal Solicitor)</div>
+        </div>
+
+        <div class="sidebar-label">Live Mailboxes (3)</div>
+        <div class="mailbox-list" id="mailbox-list"></div>
+
+        <div class="sidebar-footer">
+          <strong>One Portal, Two Threat Models</strong>
+          Receives standard MMI packs over HTTPS alongside high-risk OpenWitness packs over Tor <code>.onion</code>.
+        </div>
+      </aside>
+
+      <!-- MIDDLE PANE: INCOMING SEALED CASES -->
+      <section class="case-list-pane" aria-label="Incoming Sealed Packs">
+        <div class="pane-header">
+          <h3 id="active-mailbox-title">Family Law &amp; DV Intake</h3>
+          <p id="active-mailbox-sub">MMI &middot; HTTPS Intake Mailbox</p>
+        </div>
+        <div class="case-items" id="case-items"></div>
+      </section>
+
+      <!-- RIGHT PANE: CASE INSPECTOR & REPLY -->
+      <section class="inspector-pane" aria-label="Sealed Pack Inspector">
+        <!-- Offline Verification Banner -->
+        <div class="verify-banner">
+          <div class="verify-left">
+            <div class="verify-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="verify-title">Verified &mdash; Authentic &amp; Unaltered</div>
+              <div class="verify-sub" id="verify-sub">Offline check passed via dcf-vault-core &middot; SHA-256 hash chain intact &middot; Dual RFC 3161 timestamps verified</div>
+            </div>
+          </div>
+          <div class="verify-hash" id="verify-hash">SHA-256: 8f4e...c91a</div>
+        </div>
+
+        <!-- Timeline & Non-Coaching Log -->
+        <div class="inspector-grid">
+          <div class="panel-box">
+            <h4>
+              <span>Contemporaneous Timeline</span>
+              <span style="font-size:0.7rem;color:var(--teal-dark);font-weight:600;" id="case-ref-badge">CASE-MMI-409</span>
+            </h4>
+            <div class="timeline-list" id="timeline-list"></div>
+          </div>
+
+          <div class="panel-box">
+            <h4>
+              <span>Non-Coaching &amp; Custody Log</span>
+              <span style="font-size:0.68rem;color:var(--ink-muted);font-weight:600;">Court-Ready</span>
+            </h4>
+            <ul class="non-coaching-list" id="non-coaching-list"></ul>
+          </div>
+        </div>
+
+        <!-- Encrypted Reply & Relay Burn/Ack -->
+        <div class="reply-box" id="reply-box">
+          <h4>
+            <span>Send Encrypted Reply &amp; Relay Hygiene</span>
+            <span style="font-size:0.72rem;color:var(--teal-dark);font-weight:600;" id="reply-target-badge">E2E Encrypted &rarr; Survivor&rsquo;s Calc+ App</span>
+          </h4>
+          <div class="sample-chips" id="sample-chips"></div>
+          <textarea class="reply-textarea" id="reply-textarea" placeholder="Type an encrypted reply or click a sample response above..."></textarea>
+          <div class="reply-actions">
+            <button type="button" class="btn-send" id="btn-send-reply">Send Encrypted Reply</button>
+            <button type="button" class="btn-ack" id="btn-ack-clear">Acknowledge &amp; Clear from Relay</button>
+          </div>
+          <div class="sent-thread" id="sent-thread"></div>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  const MAILBOXES = [
+    {
+      id: 'mmi-dv',
+      name: 'Family Law & DV Intake',
+      app: 'MMI',
+      transport: 'HTTPS',
+      tagClass: 'tag-https',
+      url: 'https://desk.communitylegal.org.au/mailbox/family-dv',
+      replyTarget: "E2E Encrypted → Survivor's Calc+ App (HTTPS)",
+      cases: [
+        {
+          id: 'MMI-409',
+          title: 'Coercive control & financial restriction log (14 entries)',
+          time: 'Today, 09:42',
+          hash: 'SHA-256: 8f4e2a19...c91a',
+          verifyDetail: 'Offline check passed via dcf-vault-core · 14/14 SHA-256 links intact · Dual RFC 3161 TSA (DigiCert + FreeTSA)',
+          cleared: false,
+          timeline: [
+            { date: '18 Dec · 21:14 AEDT', seal: 'Wax Seal #12 · RFC 3161', text: 'Voice memo + bank screenshot: joint account access revoked without notice after argument.' },
+            { date: '21 Dec · 08:05 AEDT', seal: 'Wax Seal #13 · RFC 3161', text: 'Contemporaneous note: car keys hidden before scheduled GP appointment; text messages attached.' },
+            { date: '24 Dec · 09:38 AEDT', seal: 'Wax Seal #14 · RFC 3161', text: 'Survivor exported sealed pack from Calc+ disguise directly to Family Law Desk.' }
+          ],
+          nonCoaching: [
+            { label: 'Neutral Prompt Used', text: '"Describe what happened in your own words, including dates or witnesses if known."' },
+            { label: 'Zero Leading Questions', text: 'App recorded 0 suggestive prompts; original phrasing and edits preserved.' },
+            { label: 'Device Metadata Scrubbed', text: 'GPS & device identifiers stripped on export; integrity hashes intact.' }
+          ],
+          samples: [
+            'We received your sealed pack safely. A family law solicitor will call on your safe number at 2pm.',
+            'Your timeline verified cleanly. Keep logging incidents in Calc+ whenever it is safe to do so.'
+          ],
+          replies: []
+        },
+        {
+          id: 'MMI-402',
+          title: 'Breach of intervention order — doorstep footage',
+          time: 'Yesterday, 17:18',
+          hash: 'SHA-256: 3b91d04c...e72f',
+          verifyDetail: 'Offline check passed via dcf-vault-core · 6/6 SHA-256 links intact · Dual RFC 3161 TSA verified',
+          cleared: false,
+          timeline: [
+            { date: '22 Dec · 19:40 AEDT', seal: 'Wax Seal #05 · RFC 3161', text: 'Photo of vehicle parked across driveway + 22-second audio clip.' },
+            { date: '23 Dec · 17:15 AEDT', seal: 'Wax Seal #06 · RFC 3161', text: 'Sealed pack delivered over HTTPS with survivor consent for police brief.' }
+          ],
+          nonCoaching: [
+            { label: 'Neutral Prompt Used', text: '"What did you observe? Add any supporting media if safe."' },
+            { label: 'Chain of Custody', text: 'Continuous hash chain from capture to Desk decryption.' }
+          ],
+          samples: [
+            'Pack verified and ready for your duty lawyer. Reply here if you need emergency refuge coordination.'
+          ],
+          replies: []
+        }
+      ]
+    },
+    {
+      id: 'ow-refugee',
+      name: 'Refugee & Asylum Legal Aid',
+      app: 'OpenWitness',
+      transport: 'Tor .onion',
+      tagClass: 'tag-tor',
+      url: 'http://owdesk7x4m2k9p.onion/mailbox/asylum-aid',
+      replyTarget: "E2E Encrypted → Witness's OpenWitness App (Tor .onion)",
+      cases: [
+        {
+          id: 'OW-118',
+          title: 'Border detention & document confiscation testimony',
+          time: 'Today, 07:15',
+          hash: 'SHA-256: 7c04f81a...4d8e',
+          verifyDetail: 'Offline check passed via dcf-vault-core · Tor-only submission · EXIF & IMEI scrubbed',
+          cleared: false,
+          timeline: [
+            { date: '19 Dec · 03:22 UTC', seal: 'Wax Seal #08 · RFC 3161', text: 'Encrypted voice statement recorded offline in transit; decoy PIN remained active.' },
+            { date: '24 Dec · 07:12 UTC', seal: 'Wax Seal #09 · RFC 3161', text: 'Routed exclusively over Tor .onion to Asylum Legal Aid mailbox.' }
+          ],
+          nonCoaching: [
+            { label: 'Zero-Google Capture', text: 'Captured natively inside OpenWitness without cloud backup or telemetry.' },
+            { label: 'Metadata Scrubbed', text: 'EXIF, GPS, and network origin stripped before Tor relay.' },
+            { label: 'Neutral Prompt Log', text: 'Unprompted free-form testimony; no leading questions recorded.' }
+          ],
+          samples: [
+            'Your testimony arrived safely over Tor and verified cleanly. An asylum solicitor is reviewing your file.',
+            'Please keep your decoy PIN active if crossing checkpoints. We have archived your sealed pack offline.'
+          ],
+          replies: []
+        }
+      ]
+    },
+    {
+      id: 'ow-whistle',
+      name: 'Public Interest / Whistleblower Desk',
+      app: 'OpenWitness',
+      transport: 'Tor .onion',
+      tagClass: 'tag-tor',
+      url: 'http://owdesk7x4m2k9p.onion/mailbox/public-interest',
+      replyTarget: "E2E Encrypted → Source's OpenWitness App (Tor .onion)",
+      cases: [
+        {
+          id: 'OW-204',
+          title: 'Procurement audit discrepancies & safety inspection memos',
+          time: 'Today, 11:04',
+          hash: 'SHA-256: 9e12a77b...10fa',
+          verifyDetail: 'Offline check passed via dcf-vault-core · 9/9 SHA-256 links intact · Source identity zero-knowledge',
+          cleared: false,
+          timeline: [
+            { date: '15 Dec · 16:50 UTC', seal: 'Wax Seal #07 · RFC 3161', text: 'Scanned inspection sheets sealed with contemporaneous timestamp prior to internal audit.' },
+            { date: '24 Dec · 11:01 UTC', seal: 'Wax Seal #09 · RFC 3161', text: 'Submitted anonymously via Tor .onion to Public Interest Desk.' }
+          ],
+          nonCoaching: [
+            { label: 'Source Anonymity', text: 'Zero IP, account, or device metadata retained by the relay.' },
+            { label: 'Tamper-Evident Proof', text: 'Proves documents existed unaltered on 15 Dec before any dispute.' }
+          ],
+          samples: [
+            'Documents verified as authentic and unaltered. Can you confirm which regional office issued memo #3?',
+            'Received and archived offline. We are purging the encrypted envelope from the Tor relay now.'
+          ],
+          replies: []
+        }
+      ]
+    }
+  ];
+
+  const STEP_GUIDES = {
+    1: '<strong>Step 1 — Unlock Desk Locally:</strong> Drop the caseworker&rsquo;s local keyfile below. Private keys are decrypted in browser memory only and never touch the relay server.',
+    2: '<strong>Step 2 — Multi-Mailbox Switcher:</strong> Click between the 3 live mailboxes on the left to see how one Desk handles both <strong>MMI (HTTPS)</strong> and <strong>OpenWitness (Tor .onion)</strong>.',
+    3: '<strong>Step 3 — Inspect &amp; Verify Sealed Pack:</strong> Review the green offline verification banner, contemporaneous timeline with digital wax seals, and the non-coaching custody log.',
+    4: '<strong>Step 4 — Encrypted Reply &amp; Burn/Ack:</strong> Click a sample reply (or type your own) to message the disguised app, then click <strong>Acknowledge &amp; Clear from Relay</strong>.'
+  };
+
+  let currentStep = 1;
+  let unlocked = false;
+  let activeMailboxId = MAILBOXES[0].id;
+  let activeCaseId = MAILBOXES[0].cases[0].id;
+
+  const lockScreen = document.getElementById('lock-screen');
+  const consoleWorkspace = document.getElementById('console-workspace');
+  const keyStatusPill = document.getElementById('key-status-pill');
+  const keyStatusText = document.getElementById('key-status-text');
+  const consoleUrl = document.getElementById('console-url');
+  const wtGuideText = document.getElementById('wt-guide-text');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const mailboxListEl = document.getElementById('mailbox-list');
+  const caseItemsEl = document.getElementById('case-items');
+  const activeMailboxTitle = document.getElementById('active-mailbox-title');
+  const activeMailboxSub = document.getElementById('active-mailbox-sub');
+  const verifySub = document.getElementById('verify-sub');
+  const verifyHash = document.getElementById('verify-hash');
+  const caseRefBadge = document.getElementById('case-ref-badge');
+  const timelineList = document.getElementById('timeline-list');
+  const nonCoachingList = document.getElementById('non-coaching-list');
+  const replyTargetBadge = document.getElementById('reply-target-badge');
+  const sampleChips = document.getElementById('sample-chips');
+  const replyTextarea = document.getElementById('reply-textarea');
+  const btnSendReply = document.getElementById('btn-send-reply');
+  const btnAckClear = document.getElementById('btn-ack-clear');
+  const sentThread = document.getElementById('sent-thread');
+
+  function getActiveMailbox() {
+    return MAILBOXES.find(m => m.id === activeMailboxId) || MAILBOXES[0];
+  }
+
+  function getActiveCase() {
+    const mb = getActiveMailbox();
+    return mb.cases.find(c => c.id === activeCaseId) || mb.cases[0];
+  }
+
+  function setStep(step) {
+    currentStep = Math.max(1, Math.min(4, step));
+    if (currentStep > 1 && !unlocked) {
+      unlocked = true;
+    }
+    if (currentStep === 1) {
+      unlocked = false;
+    }
+    render();
+  }
+
+  function unlockDesk() {
+    unlocked = true;
+    currentStep = 2;
+    render();
+  }
+
+  function render() {
+    // Walkthrough bar state
+    document.querySelectorAll('.wt-step-btn').forEach(btn => {
+      const s = Number(btn.dataset.step);
+      btn.classList.toggle('active', s === currentStep);
+      btn.classList.toggle('completed', s < currentStep);
+    });
+    wtGuideText.innerHTML = STEP_GUIDES[currentStep];
+    btnPrev.disabled = currentStep === 1;
+    btnNext.disabled = currentStep === 4;
+
+    // Locked vs Unlocked view
+    lockScreen.hidden = unlocked;
+    consoleWorkspace.hidden = !unlocked;
+    keyStatusPill.classList.toggle('unlocked', unlocked);
+    keyStatusText.textContent = unlocked ? 'Local Key: Unlocked (In-Memory)' : 'Local Key: Locked';
+
+    if (!unlocked) {
+      consoleUrl.textContent = 'https://desk.communitylegal.org.au/console · Zero-Knowledge Local Decryption';
+      return;
+    }
+
+    const mb = getActiveMailbox();
+    const c = getActiveCase();
+    consoleUrl.textContent = mb.url + ' · Decrypted Locally';
+
+    // Render mailboxes
+    mailboxListEl.innerHTML = MAILBOXES.map(m => `
+      <button type="button" class="mailbox-btn ${m.id === mb.id ? 'active' : ''}" data-mb="${m.id}">
+        <div class="mb-row">
+          <span class="mb-name">${m.name}</span>
+          <span class="mb-count">${m.cases.length}</span>
+        </div>
+        <div class="mb-tags">
+          <span class="transport-tag ${m.tagClass}">${m.app} &middot; ${m.transport}</span>
+        </div>
+      </button>
+    `).join('');
+
+    mailboxListEl.querySelectorAll('.mailbox-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeMailboxId = btn.dataset.mb;
+        activeCaseId = getActiveMailbox().cases[0].id;
+        if (currentStep < 2) currentStep = 2;
+        render();
+      });
+    });
+
+    // Render cases
+    activeMailboxTitle.textContent = mb.name;
+    activeMailboxSub.textContent = `${mb.app} · ${mb.transport} Intake Mailbox`;
+
+    caseItemsEl.innerHTML = mb.cases.map(item => `
+      <button type="button" class="case-card ${item.id === c.id ? 'active' : ''}" data-case="${item.id}">
+        <div class="case-top">
+          <span class="case-ref">${item.id}</span>
+          <span class="case-time">${item.time}</span>
+        </div>
+        <div class="case-title">${item.title}</div>
+        <div class="case-meta">
+          <span class="mini-badge mini-verified">Verified</span>
+          ${item.cleared ? '<span class="mini-badge mini-cleared">Cleared from Relay</span>' : '<span class="mini-badge" style="background:rgba(196,114,90,0.14);color:#9A4D38;">On Relay</span>'}
+        </div>
+      </button>
+    `).join('');
+
+    caseItemsEl.querySelectorAll('.case-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCaseId = btn.dataset.case;
+        if (currentStep === 2) currentStep = 3;
+        render();
+      });
+    });
+
+    // Render inspector
+    verifySub.textContent = c.verifyDetail;
+    verifyHash.textContent = c.hash;
+    caseRefBadge.textContent = c.id;
+
+    timelineList.innerHTML = c.timeline.map(t => `
+      <div class="tl-item">
+        <div class="tl-head">
+          <span class="tl-date">${t.date}</span>
+          <span class="wax-seal">${t.seal}</span>
+        </div>
+        <div class="tl-body">${t.text}</div>
+      </div>
+    `).join('');
+
+    nonCoachingList.innerHTML = c.nonCoaching.map(n => `
+      <li class="nc-item">
+        <strong>${n.label}</strong>
+        ${n.text}
+      </li>
+    `).join('');
+
+    // Reply box
+    replyTargetBadge.textContent = mb.replyTarget;
+    sampleChips.innerHTML = c.samples.map((s, idx) => `
+      <button type="button" class="sample-chip" data-sample="${idx}">+ Sample Reply ${idx + 1}</button>
+    `).join('');
+
+    sampleChips.querySelectorAll('.sample-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        replyTextarea.value = c.samples[Number(chip.dataset.sample)];
+        replyTextarea.focus();
+        if (currentStep < 4) {
+          currentStep = 4;
+          renderStepBarOnly();
+        }
+      });
+    });
+
+    btnAckClear.disabled = c.cleared;
+    btnAckClear.textContent = c.cleared
+      ? '✓ Acknowledged & Cleared from Relay'
+      : 'Acknowledge & Clear from Relay';
+
+    sentThread.innerHTML = c.replies.map(r => `
+      <div class="sent-msg">
+        <div class="sent-msg-meta">Encrypted Reply Sent · ${r.time} · Delivered to ${mb.app}</div>
+        <div>${r.text}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderStepBarOnly() {
+    document.querySelectorAll('.wt-step-btn').forEach(btn => {
+      const s = Number(btn.dataset.step);
+      btn.classList.toggle('active', s === currentStep);
+      btn.classList.toggle('completed', s < currentStep);
+    });
+    wtGuideText.innerHTML = STEP_GUIDES[currentStep];
+    btnPrev.disabled = currentStep === 1;
+    btnNext.disabled = currentStep === 4;
+  }
+
+  // Event listeners
+  document.getElementById('btn-unlock-desk').addEventListener('click', unlockDesk);
+  document.getElementById('keyfile-dropzone').addEventListener('click', unlockDesk);
+  document.getElementById('keyfile-dropzone').addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      unlockDesk();
+    }
+  });
+
+  document.querySelectorAll('.wt-step-btn').forEach(btn => {
+    btn.addEventListener('click', () => setStep(Number(btn.dataset.step)));
+  });
+
+  btnPrev.addEventListener('click', () => setStep(currentStep - 1));
+  btnNext.addEventListener('click', () => setStep(currentStep + 1));
+
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    MAILBOXES.forEach(m => m.cases.forEach(c => {
+      c.cleared = false;
+      c.replies = [];
+    }));
+    replyTextarea.value = '';
+    activeMailboxId = MAILBOXES[0].id;
+    activeCaseId = MAILBOXES[0].cases[0].id;
+    setStep(1);
+  });
+
+  btnSendReply.addEventListener('click', () => {
+    const text = replyTextarea.value.trim();
+    if (!text) {
+      const c = getActiveCase();
+      replyTextarea.value = c.samples[0];
+      return;
+    }
+    const c = getActiveCase();
+    c.replies.push({ text, time: 'Just now' });
+    replyTextarea.value = '';
+    currentStep = 4;
+    render();
+  });
+
+  btnAckClear.addEventListener('click', () => {
+    const c = getActiveCase();
+    c.cleared = true;
+    currentStep = 4;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenWitness — Interactive App Walkthrough · Digital Compass Foundation</title>
+<meta name="description" content="Try the interactive OpenWitness mobile app prototype for whistleblowers, refugees, civil rights defenders, and asylum seekers: Calculator disguise, Decoy Vault, Clue Stripping, Check-In Safety Net, and Tor Desk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1A2332;
+  --charcoal: #243040;
+  --surface-elevated: #2D3B4E;
+  --teal: #2A7D6E;
+  --teal-light: #3DA18E;
+  --teal-dark: #1E5D51;
+  --sand: #F5F0E8;
+  --sand-deep: #EBE4D8;
+  --terracotta: #C4725A;
+  --terracotta-dark: #A55842;
+  --sage: #8FA89A;
+  --ink: #1A2332;
+  --ink-muted: #4A5568;
+  --border-light: #DDD5C7;
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-phone: 0 24px 60px rgba(26, 35, 50, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  --shadow-card: 0 10px 30px rgba(26, 35, 50, 0.07);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--navy);
+  color: var(--sand);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  z-index: 1000;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal-light);
+  outline-offset: 2px;
+}
+
+/* Header */
+.site-header {
+  background: var(--navy);
+  color: var(--sand);
+  border-bottom: 1px solid var(--border-dark);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.back-link {
+  color: var(--sand);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.18s ease;
+}
+.back-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.brand-pill {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sage);
+  letter-spacing: 0.02em;
+}
+
+.switcher-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.switcher-link {
+  color: var(--sand);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.switcher-link:hover {
+  background: rgba(61, 161, 142, 0.22);
+  border-color: var(--teal-light);
+}
+.switcher-link.active {
+  background: var(--teal);
+  border-color: var(--teal-light);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Main Workspace */
+.main-wrap {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  flex: 1;
+}
+
+.intro-bar {
+  margin-bottom: 24px;
+}
+
+.intro-bar .eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--teal-dark);
+  margin-bottom: 4px;
+}
+
+.intro-bar h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.intro-bar p {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  max-width: 680px;
+  margin-top: 4px;
+}
+
+.prototype-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Phone Stage */
+.phone-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: sticky;
+  top: 82px;
+}
+
+.phone-bezel {
+  width: 344px;
+  padding: 12px;
+  border-radius: 42px;
+  background: linear-gradient(145deg, #2B384A 0%, #111824 100%);
+  box-shadow: var(--shadow-phone);
+  position: relative;
+}
+
+.phone-viewport {
+  width: 320px;
+  height: 640px;
+  border-radius: 32px;
+  background: var(--navy);
+  color: var(--sand);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.status-bar {
+  height: 32px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sand);
+  background: rgba(0, 0, 0, 0.24);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.status-notch {
+  width: 76px;
+  height: 16px;
+  background: #0D131D;
+  border-radius: 0 0 12px 12px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  color: var(--sage);
+}
+
+.phone-screen {
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-elevated) transparent;
+}
+.phone-screen.active {
+  display: flex;
+  animation: screenFade 0.22s ease;
+}
+
+@keyframes screenFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.home-indicator {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+.home-indicator span {
+  width: 108px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(245, 240, 232, 0.35);
+}
+
+.phone-caption {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Common App UI */
+.app-topbar {
+  padding: 10px 14px;
+  background: var(--charcoal);
+  border-bottom: 1px solid var(--border-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.app-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sand);
+}
+
+.app-btn-sm {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sand);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+.app-btn-sm:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.app-btn-danger {
+  background: rgba(196, 114, 90, 0.22);
+  border-color: var(--terracotta);
+  color: #FFDCD2;
+}
+.app-btn-danger:hover {
+  background: var(--terracotta);
+  color: #FFFFFF;
+}
+
+.screen-body {
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.primary-action-btn {
+  width: 100%;
+  background: var(--teal);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+.primary-action-btn:hover {
+  background: var(--teal-light);
+}
+
+/* STEP 1: Calculator Disguise */
+.calc-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #141C27;
+  padding: 10px 12px 12px;
+}
+
+.zero-trace-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.68rem;
+  color: var(--sage);
+  margin-bottom: 6px;
+}
+
+.zero-pill {
+  background: rgba(42, 125, 110, 0.22);
+  color: #BCEEE3;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+
+.calc-display {
+  background: #0F1620;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px 14px 8px;
+  text-align: right;
+  margin-bottom: 8px;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.calc-expr {
+  font-size: 0.74rem;
+  color: var(--sage);
+  min-height: 16px;
+}
+
+.calc-val {
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--sand);
+  line-height: 1.15;
+}
+
+.pin-shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.pin-btn {
+  border-radius: 9px;
+  padding: 7px 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  border: 1px dashed;
+  transition: background 0.15s ease;
+}
+.pin-btn.real {
+  background: rgba(42, 125, 110, 0.22);
+  border-color: var(--teal-light);
+  color: #DDF5EF;
+}
+.pin-btn.real:hover {
+  background: rgba(42, 125, 110, 0.38);
+}
+.pin-btn.decoy {
+  background: rgba(196, 114, 90, 0.2);
+  border-color: var(--terracotta);
+  color: #FFE0D6;
+}
+.pin-btn.decoy:hover {
+  background: rgba(196, 114, 90, 0.35);
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  flex: 1;
+}
+
+.calc-key {
+  border: none;
+  border-radius: 11px;
+  background: var(--charcoal);
+  color: var(--sand);
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  transition: background 0.12s ease, transform 0.08s ease;
+}
+.calc-key:hover { background: var(--surface-elevated); }
+.calc-key:active { transform: scale(0.95); }
+.calc-key.op { background: rgba(42, 125, 110, 0.28); color: #BCEEE3; }
+.calc-key.eq { background: var(--teal); color: #FFFFFF; }
+.calc-key.fn { background: rgba(196, 114, 90, 0.22); color: #FFDCD2; }
+.calc-key.zero { grid-column: span 2; }
+
+/* STEP 2: Decoy Vault */
+.decoy-banner {
+  background: rgba(196, 114, 90, 0.16);
+  border: 1px solid rgba(196, 114, 90, 0.45);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.74rem;
+  color: #FFE2D9;
+}
+
+.decoy-note {
+  background: var(--charcoal);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.77rem;
+}
+.decoy-note strong {
+  display: block;
+  font-size: 0.81rem;
+  margin-bottom: 2px;
+}
+.decoy-note span {
+  color: var(--sage);
+  font-size: 0.72rem;
+}
+
+/* STEP 3: Real Vault Home */
+.security-strip {
+  background: linear-gradient(135deg, rgba(42, 125, 110, 0.24), rgba(36, 48, 64, 0.9));
+  border: 1px solid rgba(61, 161, 142, 0.35);
+  border-radius: 13px;
+  padding: 10px 12px;
+  font-size: 0.75rem;
+}
+.security-strip strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--sand);
+}
+.security-strip span {
+  color: var(--sage);
+}
+
+.vault-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.vault-tile {
+  background: var(--charcoal);
+  border: 1px solid var(--border-dark);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: left;
+  color: var(--sand);
+  cursor: pointer;
+  font-family: inherit;
+  position: relative;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.vault-tile:hover {
+  border-color: var(--teal-light);
+  background: var(--surface-elevated);
+}
+.vault-tile .t-ico {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+  display: block;
+}
+.vault-tile strong {
+  display: block;
+  font-size: 0.81rem;
+  margin-bottom: 2px;
+}
+.vault-tile span {
+  font-size: 0.71rem;
+  color: var(--sage);
+}
+
+.tile-badge {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: var(--teal);
+  color: #FFFFFF;
+}
+.tile-badge.warn {
+  background: var(--terracotta);
+}
+
+/* STEP 4: Capture & Clue Stripping */
+.capture-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cap-big-btn {
+  background: var(--charcoal);
+  border: 1px solid rgba(61, 161, 142, 0.45);
+  color: var(--sand);
+  border-radius: 12px;
+  padding: 12px 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+}
+.cap-big-btn:hover {
+  background: var(--teal-dark);
+}
+
+.clue-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.clue-list li {
+  background: var(--charcoal);
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.74rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clue-status {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(61, 161, 142, 0.22);
+  color: #AEECE0;
+}
+
+/* STEP 5: Check-In Safety Net */
+.timer-card {
+  background: var(--charcoal);
+  border: 1px solid rgba(61, 161, 142, 0.4);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.timer-ring {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  border: 5px solid var(--teal-light);
+  background: rgba(26, 35, 50, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.timer-ring.alert {
+  border-color: var(--terracotta);
+}
+
+.timer-digits {
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--sand);
+}
+
+.timer-sub {
+  font-size: 0.67rem;
+  color: var(--sage);
+}
+
+.safety-status {
+  background: rgba(26, 35, 50, 0.7);
+  border: 1px solid var(--border-dark);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.73rem;
+  color: var(--sand);
+  text-align: left;
+  margin-top: 10px;
+}
+
+/* STEP 6: Tor Desk & Multi-Mailbox */
+.mailbox-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mailbox-btn {
+  width: 100%;
+  background: var(--charcoal);
+  border: 1px solid var(--border-dark);
+  border-radius: 11px;
+  padding: 9px 11px;
+  text-align: left;
+  color: var(--sand);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.mailbox-btn:hover, .mailbox-btn.selected {
+  border-color: var(--teal-light);
+  background: var(--surface-elevated);
+}
+.mailbox-btn strong {
+  display: block;
+  font-size: 0.79rem;
+}
+.mailbox-btn span {
+  font-size: 0.69rem;
+  color: var(--sage);
+}
+
+.tor-reply-box {
+  background: #131B27;
+  border: 1px solid rgba(61, 161, 142, 0.4);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 0.74rem;
+  color: var(--sand);
+  line-height: 1.45;
+}
+
+.tor-route {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #AEECE0;
+  background: rgba(42, 125, 110, 0.25);
+  padding: 2px 7px;
+  border-radius: 99px;
+  margin-bottom: 6px;
+}
+
+/* Right Side: Guided Walkthrough Panel */
+.guide-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.step-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.step-counter {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--teal-dark);
+  background: rgba(42, 125, 110, 0.12);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.step-nav-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border-light);
+  background: var(--sand);
+  color: var(--navy);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.nav-btn:hover:not(:disabled) {
+  background: var(--sand-deep);
+  border-color: var(--navy);
+}
+.nav-btn.primary {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+.nav-btn.primary:hover:not(:disabled) {
+  background: var(--teal-dark);
+}
+.nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.guide-active-card h2 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 1.55rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.guide-active-card p {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+}
+
+.try-callout {
+  margin-top: 14px;
+  background: var(--sand);
+  border-left: 4px solid var(--terracotta);
+  border-radius: 0 12px 12px 0;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  color: var(--navy);
+}
+.try-callout strong {
+  color: var(--terracotta-dark);
+}
+
+.step-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--border-light);
+  padding-top: 18px;
+}
+
+.step-item-btn {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.step-item-btn:hover {
+  background: var(--sand);
+}
+.step-item-btn.active {
+  background: rgba(42, 125, 110, 0.1);
+  border-color: var(--teal);
+}
+
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--sand-deep);
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-item-btn.active .step-num {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.step-item-text strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--navy);
+}
+.step-item-text span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.phone-toast {
+  position: absolute;
+  bottom: 26px;
+  left: 14px;
+  right: 14px;
+  background: var(--teal-dark);
+  color: #FFFFFF;
+  border: 1px solid var(--teal-light);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 20;
+}
+.phone-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 880px) {
+  .prototype-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .phone-stage {
+    position: static;
+  }
+  .guide-panel {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to interactive prototype</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <a class="back-link" href="../index.html#openwitness">&larr; Back to DCF Home</a>
+      <span class="brand-pill">Interactive App Walkthrough</span>
+    </div>
+    <nav class="switcher-nav" aria-label="Prototype switcher">
+      <a class="switcher-link" href="mmi.html">MMI Prototype</a>
+      <a class="switcher-link active" href="openwitness.html" aria-current="page">OpenWitness Prototype</a>
+      <a class="switcher-link" href="desk.html">Desk Console Prototype</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content" class="main-wrap">
+  <div class="intro-bar">
+    <span class="eyebrow">High-End Whistleblowing &middot; Refugees &middot; Civil Rights &middot; Asylum</span>
+    <h1>OpenWitness — Interactive Walkthrough</h1>
+    <p>Explore how OpenWitness protects high-risk witnesses with zero-trace calculator disguise, plausible-deniability decoy vaults, automatic clue stripping, check-in safety nets, and Tor Desk delivery.</p>
+  </div>
+
+  <div class="prototype-grid">
+    <!-- Left: Interactive Smartphone Frame -->
+    <section class="phone-stage" aria-label="Interactive OpenWitness smartphone prototype">
+      <div class="phone-bezel">
+        <div class="phone-viewport" role="region" aria-label="Phone screen">
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-notch" aria-hidden="true"></div>
+            <div class="status-icons">
+              <span>Offline</span>
+              <span>91%</span>
+            </div>
+          </div>
+
+          <!-- SCREEN 1: Calculator Disguise (Zero Trace) -->
+          <div id="screen-1" class="phone-screen active" aria-label="Calculator Disguise">
+            <div class="calc-wrap">
+              <div class="zero-trace-bar">
+                <span>Calc</span>
+                <span class="zero-pill">No Google &middot; Zero Network</span>
+              </div>
+              <div class="calc-display" aria-live="polite">
+                <div id="calc-expr" class="calc-expr"></div>
+                <div id="calc-val" class="calc-val">0</div>
+              </div>
+              <div class="pin-shortcuts">
+                <button type="button" class="pin-btn real" id="btn-real-pin">Real PIN (1357=)</button>
+                <button type="button" class="pin-btn decoy" id="btn-decoy-pin">Decoy PIN (0000=)</button>
+              </div>
+              <div class="calc-grid" role="group" aria-label="Calculator keypad">
+                <button type="button" class="calc-key fn" data-calc="C">C</button>
+                <button type="button" class="calc-key fn" data-calc="BS">&larr;</button>
+                <button type="button" class="calc-key op" data-calc="/">÷</button>
+                <button type="button" class="calc-key op" data-calc="*">×</button>
+
+                <button type="button" class="calc-key" data-calc="7">7</button>
+                <button type="button" class="calc-key" data-calc="8">8</button>
+                <button type="button" class="calc-key" data-calc="9">9</button>
+                <button type="button" class="calc-key op" data-calc="-">−</button>
+
+                <button type="button" class="calc-key" data-calc="4">4</button>
+                <button type="button" class="calc-key" data-calc="5">5</button>
+                <button type="button" class="calc-key" data-calc="6">6</button>
+                <button type="button" class="calc-key op" data-calc="+">+</button>
+
+                <button type="button" class="calc-key" data-calc="1">1</button>
+                <button type="button" class="calc-key" data-calc="2">2</button>
+                <button type="button" class="calc-key" data-calc="3">3</button>
+                <button type="button" class="calc-key eq" data-calc="=">=</button>
+
+                <button type="button" class="calc-key zero" data-calc="0">0</button>
+                <button type="button" class="calc-key" data-calc=".">.</button>
+                <button type="button" class="calc-key op" data-calc="%">%</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN 2: Decoy Vault -->
+          <div id="screen-2" class="phone-screen" aria-label="Decoy Vault">
+            <div class="app-topbar">
+              <div class="app-title">Personal Notes</div>
+              <button type="button" class="app-btn-sm app-btn-danger" data-goto="1">Lock</button>
+            </div>
+            <div class="screen-body">
+              <div class="decoy-banner">
+                <strong>Decoy Vault Active (Plausible Deniability)</strong><br>
+                If forced to unlock at a border or checkpoint, this harmless space opens. Zero trace of the real vault exists here.
+              </div>
+
+              <div class="decoy-note">
+                <strong>Weekly Groceries</strong>
+                <span>Bread, rice, olive oil, tea, oranges</span>
+              </div>
+              <div class="decoy-note">
+                <strong>Bus 42 Timetable</strong>
+                <span>07:15, 07:45, 08:15 &mdash; Central Station</span>
+              </div>
+              <div class="decoy-note">
+                <strong>Family Phone Numbers</strong>
+                <span>Aunt Nadia, Uncle Sami (local)</span>
+              </div>
+
+              <button type="button" class="primary-action-btn" data-goto="3" style="margin-top:auto;">
+                Open Real Vault (Demo) &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- SCREEN 3: Real Vault Home -->
+          <div id="screen-3" class="phone-screen" aria-label="Real Vault Home">
+            <div class="app-topbar">
+              <div class="app-title">OpenWitness Vault</div>
+              <button type="button" class="app-btn-sm app-btn-danger" data-goto="1">Panic Lock</button>
+            </div>
+            <div class="screen-body">
+              <div class="security-strip">
+                <strong>Zero-Trace Mode Active</strong>
+                <span>Encrypted RAM &middot; No Cloud &middot; Tor-ready</span>
+              </div>
+
+              <div class="vault-grid">
+                <button type="button" class="vault-tile" data-goto="4">
+                  <span class="t-ico" aria-hidden="true">&#128247;</span>
+                  <strong>Private Capture</strong>
+                  <span>Strip GPS &amp; EXIF</span>
+                </button>
+                <button type="button" class="vault-tile" data-goto="4">
+                  <span class="tile-badge">4</span>
+                  <span class="t-ico" aria-hidden="true">&#128274;</span>
+                  <strong>Sealed Evidence</strong>
+                  <span>Hash-chained</span>
+                </button>
+                <button type="button" class="vault-tile" data-goto="5">
+                  <span class="tile-badge warn">48h</span>
+                  <span class="t-ico" aria-hidden="true">&#9201;</span>
+                  <strong>Check-In Net</strong>
+                  <span>Auto-release armed</span>
+                </button>
+                <button type="button" class="vault-tile" data-goto="6">
+                  <span class="tile-badge">1</span>
+                  <span class="t-ico" aria-hidden="true">&#128225;</span>
+                  <strong>Private Tor Desk</strong>
+                  <span>Multi-mailbox</span>
+                </button>
+              </div>
+
+              <button type="button" class="primary-action-btn" data-goto="4" style="margin-top:auto;">
+                Start Private Capture &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- SCREEN 4: Private Capture & Clue Stripping -->
+          <div id="screen-4" class="phone-screen" aria-label="Private Capture and Clue Stripping">
+            <div class="app-topbar">
+              <button type="button" class="app-btn-sm" data-goto="3">&larr; Vault</button>
+              <div class="app-title">Private Capture</div>
+              <button type="button" class="app-btn-sm app-btn-danger" data-goto="1">Lock</button>
+            </div>
+            <div class="screen-body">
+              <div class="capture-actions">
+                <button type="button" class="cap-big-btn" id="ow-cap-photo">&#128247; Capture Photo</button>
+                <button type="button" class="cap-big-btn" id="ow-cap-audio">&#127908; Record Audio</button>
+              </div>
+
+              <div style="font-size:0.75rem;color:#8FA89A;font-weight:600;" id="ow-cap-label" aria-live="polite">
+                Clue-stripping pipeline (direct to encrypted RAM):
+              </div>
+
+              <ul class="clue-list">
+                <li>
+                  <span>Hidden GPS Coordinates</span>
+                  <span class="clue-status" id="clue-gps">Stripped &#10003;</span>
+                </li>
+                <li>
+                  <span>Camera Model &amp; Serial</span>
+                  <span class="clue-status" id="clue-cam">Stripped &#10003;</span>
+                </li>
+                <li>
+                  <span>Device Timezone &amp; EXIF</span>
+                  <span class="clue-status" id="clue-exif">Stripped &#10003;</span>
+                </li>
+                <li>
+                  <span>Tamper-Proof Seal</span>
+                  <span class="clue-status" id="clue-seal">Sealed &#10003;</span>
+                </li>
+              </ul>
+
+              <button type="button" class="primary-action-btn" data-goto="5" style="margin-top:auto;">
+                Check-In Safety Net &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- SCREEN 5: Check-In Safety Net -->
+          <div id="screen-5" class="phone-screen" aria-label="Check-In Safety Net">
+            <div class="app-topbar">
+              <button type="button" class="app-btn-sm" data-goto="3">&larr; Vault</button>
+              <div class="app-title">Check-In Safety Net</div>
+              <button type="button" class="app-btn-sm app-btn-danger" data-goto="1">Lock</button>
+            </div>
+            <div class="screen-body">
+              <div class="timer-card">
+                <div id="timer-ring" class="timer-ring">
+                  <div id="timer-digits" class="timer-digits" aria-live="off">47:59:58</div>
+                  <div class="timer-sub">Next check-in in 48h</div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+                  <button type="button" class="primary-action-btn" id="btn-checkin" style="padding:8px;font-size:0.76rem;">
+                    &#10003; Check In Now
+                  </button>
+                  <button type="button" class="app-btn-sm app-btn-danger" id="btn-sim-miss" style="padding:8px;font-size:0.74rem;">
+                    Simulate Silence
+                  </button>
+                </div>
+                <div id="safety-status" class="safety-status" aria-live="polite">
+                  <strong>Armed:</strong> If you go silent past 48 hours, sealed evidence auto-releases via Tor to your Refugee Lawyer &amp; Human-Rights Desk.
+                </div>
+              </div>
+
+              <button type="button" class="primary-action-btn" data-goto="6" style="margin-top:auto;">
+                Open Tor Desk &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- SCREEN 6: Tor Desk & Multi-Mailbox Delivery -->
+          <div id="screen-6" class="phone-screen" aria-label="Tor Desk and Multi-Mailbox Delivery">
+            <div class="app-topbar">
+              <button type="button" class="app-btn-sm" data-goto="3">&larr; Vault</button>
+              <div class="app-title">Private Tor Desk</div>
+              <button type="button" class="app-btn-sm app-btn-danger" data-goto="1">Lock</button>
+            </div>
+            <div class="screen-body">
+              <div class="mailbox-tabs" role="group" aria-label="Select Tor Desk mailbox">
+                <button type="button" class="mailbox-btn selected" data-box="asylum">
+                  <strong>Refugee &amp; Asylum Legal Aid</strong>
+                  <span>Verified .onion key &middot; Asylum casework</span>
+                </button>
+                <button type="button" class="mailbox-btn" data-box="rights">
+                  <strong>Human-Rights Desk</strong>
+                  <span>Verified .onion key &middot; Documentation unit</span>
+                </button>
+                <button type="button" class="mailbox-btn" data-box="news">
+                  <strong>Investigative Newsroom</strong>
+                  <span>Verified .onion key &middot; Whistleblower desk</span>
+                </button>
+              </div>
+
+              <button type="button" class="primary-action-btn" id="btn-send-tor">
+                Send Sealed Pack via Tor
+              </button>
+
+              <div id="tor-reply-box" class="tor-reply-box" aria-live="polite">
+                <span class="tor-route">3-hop Tor &middot; End-to-End Encrypted</span><br>
+                <strong>Reply from Asylum Legal Aid:</strong> "We verified your sealed pack and timestamp. Your identity remains hidden. Reply here when safe."
+              </div>
+            </div>
+          </div>
+
+          <div id="phone-toast" class="phone-toast" role="status" aria-live="polite"></div>
+
+          <div class="home-indicator" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+      <p class="phone-caption">Interactive 320&times;640 prototype &mdash; all buttons work</p>
+    </section>
+
+    <!-- Right: Plain-English Guided Walkthrough -->
+    <section class="guide-panel" aria-label="Step-by-step walkthrough guide">
+      <div class="step-meta-bar">
+        <span id="step-counter" class="step-counter">Step 1 of 6</span>
+        <div class="step-nav-btns">
+          <button type="button" class="nav-btn" id="btn-prev" disabled>&larr; Previous</button>
+          <button type="button" class="nav-btn primary" id="btn-next">Next Step &rarr;</button>
+        </div>
+      </div>
+
+      <div class="guide-active-card" aria-live="polite">
+        <h2 id="guide-title">Calculator Disguise (Zero Trace)</h2>
+        <p id="guide-desc">OpenWitness looks and works like an ordinary calculator. It has no Google services, no cloud sync, and makes zero network connections before unlock. Two different PINs open two completely different spaces.</p>
+        <div class="try-callout">
+          <strong>Try it on the phone:</strong> <span id="guide-try">Tap "Decoy PIN (0000=)" to see the border-survival decoy vault, or tap "Real PIN (1357=)" to open the real encrypted vault.</span>
+        </div>
+      </div>
+
+      <ol class="step-list" aria-label="Walkthrough steps">
+        <li>
+          <button type="button" class="step-item-btn active" data-step="1" aria-current="step">
+            <span class="step-num">1</span>
+            <span class="step-item-text">
+              <strong>Calculator Disguise (Zero Trace)</strong>
+              <span>No Google, no cloud, zero network before unlock. Supports Real PIN and Decoy PIN.</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-item-btn" data-step="2">
+            <span class="step-num">2</span>
+            <span class="step-item-text">
+              <strong>Decoy Vault (Border &amp; Checkpoint Survival)</strong>
+              <span>Harmless decoy vault shown if someone forces you to unlock your phone.</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-item-btn" data-step="3">
+            <span class="step-num">3</span>
+            <span class="step-item-text">
+              <strong>Real Vault Home</strong>
+              <span>Private Capture, Sealed Evidence, Check-In Safety Net, and Private Tor Desk.</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-item-btn" data-step="4">
+            <span class="step-num">4</span>
+            <span class="step-item-text">
+              <strong>Private Capture &amp; Clue Stripping</strong>
+              <span>Captures photo/audio into encrypted memory and strips hidden GPS and camera clues.</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-item-btn" data-step="5">
+            <span class="step-num">5</span>
+            <span class="step-item-text">
+              <strong>Check-In Safety Net</strong>
+              <span>48-hour countdown timer that auto-releases sealed evidence if you go silent.</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="step-item-btn" data-step="6">
+            <span class="step-num">6</span>
+            <span class="step-item-text">
+              <strong>Tor Desk &amp; Multi-Mailbox Delivery</strong>
+              <span>Send sealed packs to Legal Aid, a Human-Rights Desk, or a Newsroom and read replies.</span>
+            </span>
+          </button>
+        </li>
+      </ol>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  const STEPS = {
+    1: {
+      title: "Calculator Disguise (Zero Trace)",
+      desc: "OpenWitness looks and works like an ordinary calculator. It has no Google services, no cloud sync, and makes zero network connections before unlock. Two different PINs open two completely different spaces.",
+      tryText: "Tap \"Decoy PIN (0000=)\" to see the border-survival decoy vault, or tap \"Real PIN (1357=)\" to open the real encrypted vault."
+    },
+    2: {
+      title: "Decoy Vault (Border & Checkpoint Survival)",
+      desc: "If border guards, police, or an adversary force you to unlock your phone, entering your Decoy PIN opens a completely harmless notes space. Nothing reveals that a real vault exists.",
+      tryText: "Inspect the decoy notes, tap \"Lock\" to test the instant exit, or tap \"Open Real Vault (Demo)\" to continue."
+    },
+    3: {
+      title: "Real Vault Home",
+      desc: "Your real vault runs in encrypted memory with zero cloud trace. From one calm screen you can capture new evidence, inspect sealed files, manage your Check-In Safety Net, or message a Private Tor Desk.",
+      tryText: "Tap any of the 4 tiles on the phone — or tap \"Start Private Capture\" to see automatic clue stripping."
+    },
+    4: {
+      title: "Private Capture & Clue Stripping",
+      desc: "Photos and audio are captured straight into encrypted memory — never touching the phone's gallery. OpenWitness automatically strips hidden GPS coordinates, camera model IDs, and EXIF metadata before sealing.",
+      tryText: "Tap \"Capture Photo\" or \"Record Audio\" on the phone to watch the clue-stripping pipeline run."
+    },
+    5: {
+      title: "Check-In Safety Net",
+      desc: "If you are detained or forced offline, your evidence shouldn't vanish with you. The Check-In Safety Net counts down 48 hours and automatically releases your sealed pack via Tor if you miss a check-in.",
+      tryText: "Tap \"Check In Now\" to reset the 48-hour timer, or tap \"Simulate Silence\" to preview automatic release."
+    },
+    6: {
+      title: "Tor Desk & Multi-Mailbox Delivery",
+      desc: "Choose exactly who receives your sealed evidence: Refugee & Asylum Legal Aid, a Human-Rights Desk, or an Investigative Newsroom. Delivery routes over 3-hop Tor, and encrypted replies return safely inside the vault.",
+      tryText: "Switch between the 3 mailboxes and tap \"Send Sealed Pack via Tor\" to test encrypted delivery."
+    }
+  };
+
+  let currentStep = 1;
+  const totalSteps = 6;
+
+  const stepCounter = document.getElementById("step-counter");
+  const guideTitle = document.getElementById("guide-title");
+  const guideDesc = document.getElementById("guide-desc");
+  const guideTry = document.getElementById("guide-try");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const toastEl = document.getElementById("phone-toast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+
+  function goToStep(step) {
+    if (step < 1 || step > totalSteps) return;
+    currentStep = step;
+
+    for (let i = 1; i <= totalSteps; i++) {
+      const scr = document.getElementById("screen-" + i);
+      if (scr) scr.classList.toggle("active", i === step);
+    }
+
+    document.querySelectorAll(".step-item-btn").forEach((btn) => {
+      const s = Number(btn.dataset.step);
+      const isActive = s === step;
+      btn.classList.toggle("active", isActive);
+      if (isActive) btn.setAttribute("aria-current", "step");
+      else btn.removeAttribute("aria-current");
+    });
+
+    const data = STEPS[step];
+    stepCounter.textContent = "Step " + step + " of " + totalSteps;
+    guideTitle.textContent = data.title;
+    guideDesc.textContent = data.desc;
+    guideTry.textContent = data.tryText;
+
+    btnPrev.disabled = step === 1;
+    btnNext.disabled = step === totalSteps;
+    btnNext.textContent = step === totalSteps ? "Done" : "Next Step \u2192";
+  }
+
+  btnPrev.addEventListener("click", () => goToStep(currentStep - 1));
+  btnNext.addEventListener("click", () => goToStep(currentStep + 1));
+
+  document.querySelectorAll(".step-item-btn").forEach((btn) => {
+    btn.addEventListener("click", () => goToStep(Number(btn.dataset.step)));
+  });
+
+  document.querySelectorAll("[data-goto]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const target = Number(el.dataset.goto);
+      if (target === 1 && currentStep !== 1) {
+        resetCalc();
+        showToast("Panic locked to Calculator");
+      }
+      goToStep(target);
+    });
+  });
+
+  // Calculator + Real/Decoy PIN
+  const calcExprEl = document.getElementById("calc-expr");
+  const calcValEl = document.getElementById("calc-val");
+  let calcInput = "";
+
+  function resetCalc() {
+    calcInput = "";
+    calcExprEl.textContent = "";
+    calcValEl.textContent = "0";
+  }
+
+  function safeEval(expr) {
+    if (!/^[0-9+\-*/.% ]+$/.test(expr)) return "Error";
+    try {
+      const res = Function('"use strict"; return (' + expr + ')')();
+      if (!isFinite(res)) return "Error";
+      return String(Math.round(res * 1000000) / 1000000);
+    } catch {
+      return "Error";
+    }
+  }
+
+  document.querySelectorAll("[data-calc]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.calc;
+      if (key === "C") { resetCalc(); return; }
+      if (key === "BS") {
+        calcInput = calcInput.slice(0, -1);
+        calcValEl.textContent = calcInput || "0";
+        return;
+      }
+      if (key === "=") {
+        if (calcInput === "1357") {
+          resetCalc();
+          showToast("Real PIN accepted — Vault unlocked");
+          goToStep(3);
+          return;
+        }
+        if (calcInput === "0000") {
+          resetCalc();
+          showToast("Decoy PIN — Harmless vault opened");
+          goToStep(2);
+          return;
+        }
+        if (!calcInput) return;
+        calcExprEl.textContent = calcInput.replace(/\*/g, "×").replace(/\//g, "÷") + " =";
+        const out = safeEval(calcInput);
+        calcValEl.textContent = out;
+        calcInput = out === "Error" ? "" : out;
+        return;
+      }
+      calcInput += key;
+      calcValEl.textContent = calcInput.replace(/\*/g, "×").replace(/\//g, "÷");
+    });
+  });
+
+  document.getElementById("btn-real-pin").addEventListener("click", () => {
+    resetCalc();
+    showToast("Real PIN 1357 — Vault unlocked");
+    goToStep(3);
+  });
+
+  document.getElementById("btn-decoy-pin").addEventListener("click", () => {
+    resetCalc();
+    showToast("Decoy PIN 0000 — Decoy vault opened");
+    goToStep(2);
+  });
+
+  // Step 4: Clue Stripping animation
+  const capLabel = document.getElementById("ow-cap-label");
+  function runClueStrip(kind) {
+    capLabel.textContent = "Capturing " + kind + " into encrypted RAM...";
+    const ids = ["clue-gps", "clue-cam", "clue-exif", "clue-seal"];
+    ids.forEach((id) => {
+      document.getElementById(id).textContent = "Scrubbing...";
+    });
+    setTimeout(() => {
+      document.getElementById("clue-gps").textContent = "Stripped \u2713";
+      document.getElementById("clue-cam").textContent = "Stripped \u2713";
+      document.getElementById("clue-exif").textContent = "Stripped \u2713";
+      document.getElementById("clue-seal").textContent = "Sealed \u2713";
+      capLabel.textContent = kind + " sealed with zero metadata leaks.";
+      showToast(kind + " captured & clues stripped");
+    }, 450);
+  }
+
+  document.getElementById("ow-cap-photo").addEventListener("click", () => runClueStrip("Photo"));
+  document.getElementById("ow-cap-audio").addEventListener("click", () => runClueStrip("Audio"));
+
+  // Step 5: Live 48h Countdown Timer
+  let secondsLeft = 48 * 3600 - 2;
+  const timerDigits = document.getElementById("timer-digits");
+  const timerRing = document.getElementById("timer-ring");
+  const safetyStatus = document.getElementById("safety-status");
+
+  function renderTimer() {
+    const h = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
+    const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
+    const s = String(secondsLeft % 60).padStart(2, "0");
+    timerDigits.textContent = h + ":" + m + ":" + s;
+  }
+
+  setInterval(() => {
+    if (secondsLeft > 0) {
+      secondsLeft--;
+      renderTimer();
+    }
+  }, 1000);
+
+  document.getElementById("btn-checkin").addEventListener("click", () => {
+    secondsLeft = 48 * 3600;
+    renderTimer();
+    timerRing.classList.remove("alert");
+    safetyStatus.innerHTML = "<strong>Checked in &#10003;</strong> Timer reset to 48 hours. Sealed evidence remains safely held.";
+    showToast("Check-in confirmed (48h reset)");
+  });
+
+  document.getElementById("btn-sim-miss").addEventListener("click", () => {
+    secondsLeft = 0;
+    renderTimer();
+    timerRing.classList.add("alert");
+    safetyStatus.innerHTML = "<strong>Auto-Release Triggered:</strong> Sealed pack dispatched via Tor to Refugee Legal Aid &amp; Human-Rights Desk.";
+    showToast("Auto-release simulated via Tor");
+  });
+
+  // Step 6: Tor Desk Multi-Mailbox
+  const MAILBOXES = {
+    asylum: {
+      name: "Refugee & Asylum Legal Aid",
+      reply: "We verified your sealed pack and timestamp. Your identity remains hidden. Reply here when safe."
+    },
+    rights: {
+      name: "Human-Rights Desk",
+      reply: "Evidence received and independently verified. Logged for UN &amp; international documentation."
+    },
+    news: {
+      name: "Investigative Newsroom",
+      reply: "Thank you. Our source-protection editor has received the sealed files over Tor and will respond securely."
+    }
+  };
+
+  let selectedBox = "asylum";
+  const torReplyBox = document.getElementById("tor-reply-box");
+
+  function renderMailbox() {
+    const m = MAILBOXES[selectedBox];
+    torReplyBox.innerHTML = '<span class="tor-route">3-hop Tor &middot; End-to-End Encrypted</span><br><strong>Reply from ' + m.name + ':</strong> "' + m.reply + '"';
+  }
+
+  document.querySelectorAll(".mailbox-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".mailbox-btn").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedBox = btn.dataset.box;
+      renderMailbox();
+    });
+  });
+
+  document.getElementById("btn-send-tor").addEventListener("click", () => {
+    const m = MAILBOXES[selectedBox];
+    showToast("Sealed pack sent to " + m.name);
+    torReplyBox.innerHTML = '<span class="tor-route">Delivered via 3-hop Tor &#10003;</span><br><strong>' + m.name + ':</strong> "' + m.reply + '"';
+  });
+})();
+</script>
+</body>
+</html>
