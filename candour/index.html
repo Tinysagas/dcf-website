@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candour — Corporate Whistleblower in a Box | Digital Compass Foundation</title>
+<meta name="description" content="Candour is Digital Compass Foundation's upcoming Corporate Whistleblower in a Box: turnkey whistleblowing, bullying & harassment compliance and legal case management powered by dcf-vault-core.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1A2332;
+  --charcoal: #243040;
+  --teal: #2A7D6E;
+  --teal-light: #3DA18E;
+  --teal-dark: #1F5F54;
+  --sand: #F5F0E8;
+  --terracotta: #C4725A;
+  --terra-soft: #D4896F;
+  --sage: #A3BDB0;
+  --white-warm: #F0EDE6;
+  --ink-muted: #475569;
+  --border-light: #E2DDD3;
+  --border-dark: rgba(255, 255, 255, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --shadow-soft: 0 12px 32px rgba(26, 35, 50, 0.08);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--navy);
+  background: var(--sand);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 200;
+  background: var(--teal);
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--teal-light);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(26, 35, 50, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.navbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--white-warm);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.brand svg {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--sage);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--white-warm);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1.5px solid transparent;
+}
+
+.btn-terracotta {
+  background: var(--terracotta);
+  color: #FFFFFF;
+}
+
+.btn-terracotta:hover {
+  background: var(--terra-soft);
+  transform: translateY(-1px);
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: var(--white-warm);
+  border-color: rgba(240, 237, 230, 0.3);
+}
+
+.btn-outline-light:hover {
+  border-color: var(--teal-light);
+  color: var(--teal-light);
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: var(--teal-light);
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(160deg, var(--navy) 0%, var(--charcoal) 60%, #2D2A32 100%);
+  color: var(--white-warm);
+  padding: 5.5rem 0 5rem;
+  text-align: center;
+}
+
+.hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.coming-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  background: rgba(196, 114, 90, 0.18);
+  border: 1px solid rgba(212, 137, 111, 0.45);
+  color: var(--terra-soft);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.35rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.15rem, 4.5vw, 3.3rem);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 span {
+  color: var(--terra-soft);
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--sage);
+  max-width: 640px;
+  margin: 0 auto 2rem;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 0.9rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* SECTIONS */
+section {
+  padding: 4.75rem 0;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 0.65rem;
+}
+
+.section-dark .section-label {
+  color: var(--teal-light);
+}
+
+.section-header {
+  max-width: 700px;
+  margin-bottom: 2.5rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  margin-bottom: 0.75rem;
+}
+
+.section-header p {
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+
+.section-dark {
+  background: var(--navy);
+  color: var(--white-warm);
+}
+
+.section-dark .section-header p {
+  color: var(--sage);
+}
+
+.section-white {
+  background: #FFFFFF;
+}
+
+/* DUAL TRACK */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+.track-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.track-card.track-a {
+  border-top: 4px solid var(--terracotta);
+}
+
+.track-card.track-b {
+  border-top: 4px solid var(--teal);
+}
+
+.track-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.track-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.track-card p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin-bottom: 1.1rem;
+}
+
+.track-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.track-list li {
+  font-size: 0.86rem;
+  color: var(--charcoal);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.track-list li::before {
+  content: "✓";
+  color: var(--teal);
+  font-weight: 700;
+}
+
+/* CAPABILITIES GRID */
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.cap-card {
+  background: var(--charcoal);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+}
+
+.cap-card h3 {
+  font-size: 1.15rem;
+  color: var(--white-warm);
+  margin-bottom: 0.5rem;
+}
+
+.cap-card p {
+  font-size: 0.88rem;
+  color: var(--sage);
+}
+
+/* PACKS BAR */
+.packs-banner {
+  background: var(--sand);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.packs-banner h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.packs-banner p {
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  max-width: 560px;
+}
+
+.packs-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* FOOTER */
+.site-footer {
+  background: var(--navy);
+  color: var(--sage);
+  border-top: 1px solid var(--border-dark);
+  padding: 2.5rem 0;
+  font-size: 0.82rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--sage);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--teal-light);
+}
+
+@media (max-width: 860px) {
+  .two-col,
+  .cap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="brand">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="32" r="28" fill="#2A7D6E" opacity="0.18" stroke="#3DA18E" stroke-width="2"/>
+        <circle cx="32" cy="32" r="6" fill="none" stroke="#3DA18E" stroke-width="2"/>
+        <line x1="32" y1="8" x2="32" y2="22" stroke="#C4725A" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="32" y1="42" x2="32" y2="56" stroke="#3DA18E" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="8" y1="32" x2="22" y2="32" stroke="#3DA18E" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="42" y1="32" x2="56" y2="32" stroke="#3DA18E" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span>Digital Compass Foundation</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">&larr; Back to DCF Home</a></li>
+      <li><a href="../index.html#packs">2027 Packs</a></li>
+      <li><a href="../privacy/index.html">Privacy</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="coming-pill">Coming Soon &middot; 2027</div>
+        <h1>Candour &mdash; <span>Corporate Whistleblower in a Box</span></h1>
+        <p class="hero-sub">
+          Your company's black box for workplace risk. Turnkey Corporate Whistleblowing, Bullying &amp; Harassment compliance and legal case management &mdash; live in 30 minutes, powered by <code>dcf-vault-core</code>.
+        </p>
+        <div class="hero-ctas">
+          <a href="mailto:hello@digitalcompassfoundation.org?subject=Candour%20Early%20Access%20%2F%20Partner%20Enquiry" class="btn btn-terracotta">Register Early Interest</a>
+          <a href="../index.html" class="btn btn-outline-light">Explore the DCF Suite</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Dual-Track Architecture</span>
+        <h2>Two legal regimes, cleanly separated from intake</h2>
+        <p>Whistleblowing and workplace bullying/harassment carry different statutory duties. Candour guides employees through the right track while producing the same forensic-grade, non-coached evidence bundle.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="track-card track-a">
+          <span class="track-tag">Track A</span>
+          <h3>Corporate Whistleblowing (Protected Disclosures)</h3>
+          <p>For fraud, bribery, corruption, financial misconduct, regulatory breaches, and systemic safety or environmental violations.</p>
+          <ul class="track-list">
+            <li>Strict statutory identity protection &amp; need-to-know redaction</li>
+            <li>Eligible recipient routing &amp; anti-detriment check-ins</li>
+            <li>Configurable SLA clocks (AU Corporations Act / ASIC RG 270, EU Directive, UK PIDA, NZ)</li>
+          </ul>
+        </div>
+
+        <div class="track-card track-b">
+          <span class="track-tag">Track B</span>
+          <h3>Bullying, Harassment &amp; Psychosocial Hazards</h3>
+          <p>For workplace bullying, sexual harassment, discrimination, victimisation, adverse action, and psychosocial WHS hazards.</p>
+          <ul class="track-list">
+            <li>Positive duty readiness (AU Respect@Work, UK Worker Protection Act)</li>
+            <li>Procedural fairness &amp; natural justice workflow checklists</li>
+            <li>&ldquo;Record now, decide later&rdquo; employee-controlled evidence vault</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Built for Boards, Employees &amp; Channel Partners</span>
+        <h2>Forensic integrity meets 30-minute deployment</h2>
+        <p>No IT project required. Designed for direct SME/corporate self-serve and B2B2B channel partners (HR consultancies, employment law firms, and insurance brokers).</p>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-card">
+          <h3>Omni-Channel Parity</h3>
+          <p>Native Mobile App, zero-install Web PWA (WebCrypto AES-256-GCM), and regional toll-free Telephone IVR &mdash; all producing identical SHA-256 chained, RFC 3161 timestamped bundles.</p>
+        </div>
+        <div class="cap-card">
+          <h3>Conflict-of-Interest Firewall</h3>
+          <p>If an executive or eligible recipient is implicated in a report, they are cryptographically excluded from the case envelope and the case auto-routes to the Board Chair or external counsel.</p>
+        </div>
+        <div class="cap-card">
+          <h3>Zero-Knowledge Two-Way Messaging</h3>
+          <p>Investigators and anonymous reporters communicate via Claim Code / PIN with zero email, zero phone number, and zero IP logging, backed by Board &amp; regulator-ready audit exports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-white">
+    <div class="container">
+      <div class="packs-banner">
+        <div>
+          <h3>Learn more about the Digital Compass Foundation</h3>
+          <p>Candour builds directly on our open-source <code>dcf-vault-core</code> architecture and helps sustain free evidence tools for survivors and human-rights defenders.</p>
+        </div>
+        <div class="packs-links">
+          <a href="../packs/DCF-For-Funders-and-Grant-Authorities-2027.pdf" class="btn btn-primary" download>2027 Funder Pack (PDF)</a>
+          <a href="../packs/DCF-Under-the-Hood-Technical-2027.pdf" class="btn btn-terracotta" download>Technical Pack (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <p>&copy; 2027 Digital Compass Foundation &middot; Never legal advice.</p>
+      <div class="footer-links">
+        <a href="../index.html">DCF Home</a>
+        <a href="../index.html#packs">2027 Packs</a>
+        <a href="../privacy/index.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
